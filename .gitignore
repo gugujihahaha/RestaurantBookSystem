@@ -1,0 +1,8 @@
+**/__pycache__/
+**/data/
+*.pyc
+*.log
+.env
+.env.*
+~$*
+canteen-system/web/assets/reference.webp

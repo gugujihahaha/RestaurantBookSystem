@@ -1,0 +1,770 @@
+[
+  {
+    "name": "香菇滑鸡饭",
+    "file": "dish-0.jpg",
+    "candidates": [
+      {
+        "url": "https://27500870.s21i.faiusr.com/2/ABUIABACGAAgy_2zhwYoyO2Z2gcw2AQ42wM.jpg",
+        "source": "https://www.jbc2003.com/pd.jsp?id=331"
+      },
+      {
+        "url": "https://static7.orstatic.com/userphoto/photo/H/DRL/02PW7YA4C4C962E415FC5Cpx.jpg",
+        "source": "https://www.openrice.com/en/hongkong/p-four-seasons-pot-rice-p4567390"
+      },
+      {
+        "url": "https://static5.orstatic.com/userphoto2/photo/15/WV9/06HQ9W1295B2AC43E18868px.jpg",
+        "source": "https://www.openrice.com/zh/hongkong/dish/%E5%8C%97%E8%8F%87%E6%BB%91%E9%9B%9E%E7%85%B2%E4%BB%94%E9%A3%AF-%E8%88%88%E8%A8%98%E8%8F%9C%E9%A4%A8-d311044"
+      },
+      {
+        "url": "https://p1-tt.byteimg.com/origin/tos-cn-i-qvj2lq49k0/6ca00eb27ee74493b00a890d6fe45502.jpg",
+        "source": "https://inf.news/en/food/0db30ff0792d2b58fc79449ce7ee8ad7.html"
+      },
+      {
+        "url": "https://img.redocn.com/sheji/20260402/wanzhuangjirouxianggumifantexie_13807082.jpg.400.jpg",
+        "source": "https://so.redocn.com/rou/c2b1c8e2b7b9.htm"
+      },
+      {
+        "url": "https://5b0988e595225.cdn.sohucs.com/images/20191008/6c8f31a9df1944b19ac42f575d1dafc7.jpeg",
+        "source": "https://www.sohu.com/a/345527649_100275788"
+      }
+    ]
+  },
+  {
+    "name": "红烧排骨饭",
+    "file": "dish-1.jpg",
+    "candidates": [
+      {
+        "url": "https://cdn3.didevelop.com/public/product_images/1021/533_6d9f621992aebd6d5bb2a47daf61fd19.jpg",
+        "source": "https://kung-fu-noodle.com/braised-rib-with-rice/"
+      },
+      {
+        "url": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/9234310e3fc94e52a8b8f1a130892948~tplv-xv4ileqgde-resize-w%3A750.image",
+        "source": "https://m.baike.com/wikiid/3766804870296164806"
+      }
+    ]
+  },
+  {
+    "name": "麻婆豆腐盖饭",
+    "file": "dish-2.jpg",
+    "candidates": [
+      {
+        "url": "https://d3l76hx23vw40a.cloudfront.net/recipe/bk158-010.jpg",
+        "source": "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=D01-0283"
+      },
+      {
+        "url": "https://media.vietravel.com/images/Content/am-thuc-thanh-do-2231.jpg",
+        "source": "https://vietravelmice.com/tin-tuc/777-am-thuc-thanh-do-co-gi-hap-dan-top-10-mon-an-noi-tieng-mang-dac-trung-vung-dat-tu-xuyen"
+      },
+      {
+        "url": "https://www.suzukacircuit.jp/eng/foods_s/images/gs_butaman03.jpg",
+        "source": "https://www.suzukacircuit.jp/eng/foods_s/popup/gs-butaman.html"
+      },
+      {
+        "url": "https://homecuisine.co.kr/files/attach/images/142/849/001/f91d3537a3e2e9a63db465b20a002a65.JPG",
+        "source": "https://homecuisine.co.kr/hc20/1849"
+      },
+      {
+        "url": "https://static-ranking.macaro-ni.jp/images/items/eddd2783-95ab-4ff7-9afc-89aef332e656.png?p=medium",
+        "source": "https://ranking.macaro-ni.jp/ranking/131"
+      },
+      {
+        "url": "https://tblg.k-img.com/restaurant/images/Rvw/249826/ad869940f0ac918c692e04daeb175cfb.jpg",
+        "source": "https://tabelog.com/hiroshima/A3401/A340101/34029857/dtlphotolst/smp2/"
+      },
+      {
+        "url": "https://shi-rel.com/images/detailed/63/9202518_3.jpg",
+        "source": "https://shi-rel.com/food/dailydish/chinese/9202518/"
+      },
+      {
+        "url": "https://ximg.retty.me/crop/s400x400/q80/das/-/retty/img_repo/2l/01/38565930.jpg",
+        "source": "https://retty.me/area/PRE12/ARE43/SUB4302/100001389184/"
+      },
+      {
+        "url": "https://livedoor.blogimg.jp/sportsclassic911-pf71jxre/imgs/5/9/5936b31c.jpg",
+        "source": "https://matsubar.blog.jp/archives/24005289.html"
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0770/5745/products/Chen_sMapoTofu_BFSSM__1_b0316f2c-83da-4c87-8de6-d7c40766c743.jpg?v=1630589296%3Fdate%3D20260326062546",
+        "source": "https://www.chope.co/singapore-restaurants/restaurant/chen-s-star-vista-sg"
+      }
+    ]
+  },
+  {
+    "name": "木耳肉片",
+    "file": "dish-3.jpg",
+    "candidates": [
+      {
+        "url": "https://assets.tmecosys.cn/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/8e29cf83-44a4-45a0-99ea-bbf7123bf135/Derivates/e86bf422-07cb-4345-9205-33688582bb0e.jpg",
+        "source": "https://cookidoo.com.cn/recipes/recipe/en-cn/r177555"
+      },
+      {
+        "url": "https://pimg.1px.tw/jennie228/1382411320-1851085095.jpg",
+        "source": "https://jennie228.pixnet.net/blog/posts/9280088828"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/146307/large_44fd25175a55044e.jpg",
+        "source": "https://icook.tw/recipes/146307"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/321628/db81046ef7cbd30b.jpg",
+        "source": "https://icook.tw/recipes/321628"
+      },
+      {
+        "url": "https://img-global.cpcdn.com/recipes/8f2173b2cc6ac9b2/1200x630cq80/photo.jpg",
+        "source": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16945097"
+      },
+      {
+        "url": "https://d3l76hx23vw40a.cloudfront.net/recipe/bk126-037.jpg",
+        "source": "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=F06-0167"
+      },
+      {
+        "url": "https://korshop.ru/upload/medialibrary/dcf/dcf8d92c8f1888166e28a1d677aa485e.jpg",
+        "source": "https://korshop.ru/recipe/kitayskaya-kukhnya/kitayskie-blyuda/zharenaya-svinina-s-gribami-muer/"
+      },
+      {
+        "url": "https://q4.itc.cn/images01/20251109/c2ed3a124c274e9baa13b3d35cc46605.jpeg",
+        "source": "https://www.sohu.com/a/952574956_122510569"
+      },
+      {
+        "url": "https://assets.st-note.com/img/1737190434-qv5yTSFhJLHQKuAl7pnRrzEU.jpg?width=1200",
+        "source": "https://note.com/h_l380/n/n2edb33081143"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/step/cover/1592225/c3fd13c1511fab2c.jpg",
+        "source": "https://icook.tw/recipes/321628"
+      },
+      {
+        "url": "https://enpenkan.eei.jp/r-type/themes/alta_enpenkan/menu/thumbnail/menu10/menu10_23.jpg",
+        "source": "https://enpenkan.eei.jp/free20.html"
+      }
+    ]
+  },
+  {
+    "name": "地三鲜",
+    "file": "dish-4.jpg",
+    "candidates": [
+      {
+        "url": "https://cdn3.didevelop.com/public/product_images/5960/533_95kmk1hwVNDjfZRiwMm2orkTG5LFwrhNYpVEuHQN.png",
+        "source": "https://silvercitycalgary.com/chinese-ground-vegetables/"
+      },
+      {
+        "url": "https://static.wixstatic.com/media/f59304_c1a8a30175154fe692ef3632b22520f1~mv2.jpg/v1/fill/w_568%2Ch_758%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/f59304_c1a8a30175154fe692ef3632b22520f1~mv2.jpg",
+        "source": "https://www.etudier-le-chinois.com/post/trois-d%C3%A9lices-de-la-terre-%E5%9C%B0%E4%B8%89%E9%B2%9C-d%C3%AC-s%C4%81n-xi%C4%81n"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinakd10121/127/w640h1087/20220629/2224-9ea2701852801cef48e25679b5b9b439.jpg",
+        "source": "https://ecywang.com/pic/%E5%9C%B0%E4%B8%89%E9%B2%9C%E5%9B%BE%E7%89%87%E9%AB%98%E6%B8%85/"
+      },
+      {
+        "url": "https://img06.weeecdn.com/item/image/617/768/D476E2DA181F37A.jpeg",
+        "source": "https://www.sayweee.com/zht/product/Three-Fresh-Vegetables-580-620g/2209055"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinacn08/401/w640h561/20180408/9c76-fytnfyp0407634.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_6017652054_166ae1556001005vmf.html"
+      },
+      {
+        "url": "https://p8.itc.cn/q_70/images03/20221220/f749705a9f8c4613963837b4699847d6.jpeg",
+        "source": "https://www.sohu.com/a/619351189_121437742"
+      },
+      {
+        "url": "https://pic.nximg.cn/file/20241128/32620414_191705612100_2.jpg",
+        "source": "https://www.nipic.com/show/49139779.html"
+      },
+      {
+        "url": "https://assets.pandaflavor.com/recipes/KGeXt4z2E4kxehEtG9CuTt/three-fresh-delicacies.jpg?image_process=interlace%2C1%2Fquality%2CQ_80",
+        "source": "https://www.pandaflavor.com/recipes/three-fresh-delicacies"
+      },
+      {
+        "url": "https://park.momdumplinghouse.com/uploads/2021/08/191620516568.jpg",
+        "source": "https://park.momdumplinghouse.com/index.php?c=article&id=1192"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinakd10120/296/w640h456/20200504/a14f-iteyfwv0848719.jpg/w700d1q75cms.jpg?by=cms_fixed_width",
+        "source": "https://k.sina.com.cn/article_6476825457_1820c837100100sxdo.html"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinakd20260315s/120/w1080h1440/20260315/2264-a4ec876e788f1ea7204e2892d8d9d8a6.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_7879922980_1d5ae152401901fuec.html"
+      },
+      {
+        "url": "https://m1.aboluowang.com/uploadfile/2023/0317/20230317074639185.png",
+        "source": "https://www.aboluowang.com/2023/0317/1878273.html"
+      }
+    ]
+  },
+  {
+    "name": "冬瓜肉丸汤",
+    "file": "dish-5.jpg",
+    "candidates": [
+      {
+        "url": "https://image.space.rakuten.co.jp/d/strg/ctrl/3/a4b72fcffb1deebc62c723dc81bb90d11751e076.61.9.3.3.jpg",
+        "source": "https://macaro-ni.jp/108185?page=2"
+      },
+      {
+        "url": "https://q2.itc.cn/q_70/images03/20241001/f4e0406043c94b1d91fb20e64bf2878c.jpeg",
+        "source": "https://www.sohu.com/a/813202551_121948403"
+      },
+      {
+        "url": "https://p1.itc.cn/q_70/images03/20210924/d790fa6d8bca4a3f978f802292465f03.png",
+        "source": "https://www.sohu.com/a/491858725_121119043"
+      },
+      {
+        "url": "https://imgres.qulishi.com/qulishi/130/648860-2025092517310168d50bd5aeec0.jpg",
+        "source": "https://m.qulishi.com/shenghuo/v648860.html"
+      },
+      {
+        "url": "https://p0.itc.cn/images01/20231019/17f2c9cab12e41ca8c795d9678d9defd.jpeg",
+        "source": "https://www.sohu.com/a/729542730_121789371"
+      },
+      {
+        "url": "https://q5.itc.cn/images01/20241225/2984a41c70764288beb4451dc4db59b7.jpeg",
+        "source": "https://chihe.sohu.com/a/841611572_122136644"
+      },
+      {
+        "url": "https://q9.itc.cn/q_70/images03/20260313/a9d070ecfb1b43e5b60808142f68283b.jpeg",
+        "source": "https://m.sohu.com/a/995808050_122424503"
+      },
+      {
+        "url": "https://zmp.tuijianxin.com/res/img/201803/f0ebc5e4836c4753af2e556b700c0577.png",
+        "source": "https://www.tuijianxin.com/article.aspx?id=123797"
+      },
+      {
+        "url": "https://chuzhuge.com/files/caipu/17/a580ea13-43c7-4db8-a13e-32b5b717ee92_1.jpg",
+        "source": "https://chuzhuge.com/pcpinfo/1302"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinakd20211116ac/400/w1200h800/20211116/ade3-ef2cf674e3695eabdef1faada337daeb.jpg",
+        "source": "https://k.sina.com.cn/article_1134815681_43a3e9c1001012kc0.html"
+      },
+      {
+        "url": "https://q7.itc.cn/q_70/images03/20241001/6332315af14a4032949316085283edd9.jpeg",
+        "source": "https://www.sohu.com/a/813202551_121948403"
+      }
+    ]
+  },
+  {
+    "name": "玉米排骨汤",
+    "file": "dish-6.jpg",
+    "candidates": [
+      {
+        "url": "https://k.sinaimg.cn/n/sinacn10118/214/w597h417/20190822/9817-icqznfz7709683.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_6443693634_18012f64200100h799.html"
+      },
+      {
+        "url": "https://cook.aiursoft.com/dishes/soup/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4.jpeg",
+        "source": "https://cook.aiursoft.com/dishes/soup/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B1%A4/"
+      },
+      {
+        "url": "https://img-global.cpcdn.com/steps/71f98fc78f231454/400x400cq80/photo.jpg",
+        "source": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/11801354"
+      },
+      {
+        "url": "https://www.kitchen-arena.com.my/media/blog/carrot_corn_rib_soup.png",
+        "source": "https://www.kitchen-arena.com.my/blog/carrot-corn-rib-soup.html"
+      },
+      {
+        "url": "https://img0.jxcaipu.com/recipe/a9/5a/b9i569_720.jpg",
+        "source": "https://www.jxcaipu.com/recipe/i1253310.html"
+      },
+      {
+        "url": "https://q2.itc.cn/q_70/images03/20251204/a080e2935848480e86c0f8eb677f731e.jpeg",
+        "source": "https://www.sohu.com/a/961260648_122435169"
+      },
+      {
+        "url": "https://q2.itc.cn/q_70/images03/20241106/2f8dada7534243789bd7f378d909d892.jpeg",
+        "source": "https://tianhengdao.beelink.com/alone.html?id=100027"
+      },
+      {
+        "url": "https://p1.itc.cn/images01/20231230/fa7e0c9db3bb4398a6ca53f7afe7a090.jpeg",
+        "source": "https://www.sohu.com/a/748353478_121393980"
+      },
+      {
+        "url": "https://img-global.cpcdn.com/recipes/b885b0ab39890a75/680x781cq80/%E5%8F%A4%E6%97%A9%E5%91%B3%E7%8E%89%E7%B1%B3%E6%8E%92%E9%AA%A8%E6%B9%AF-%E9%A3%9F%E8%AD%9C%E6%88%90%E5%93%81%E7%85%A7%E7%89%87.jpg",
+        "source": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/3763111"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinakd20201213ac/16/w918h698/20201213/f6ca-kffctca8027590.jpg",
+        "source": "https://k.sina.com.cn/article_7440007803_1bb75827b00100tp1v.html?cre=tianyi&loc=31&mod=pcpager_news&r=9&rfunc=100&tj=none&tr=9"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/471095/f1dadb7302b3b6eb.jpg",
+        "source": "https://icook.tw/recipes/471095"
+      },
+      {
+        "url": "https://media.suckhoecong.vn/Images/Uploaded/Share/2018/07/11/canh-suon1.PNG",
+        "source": "https://suckhoecong.vn/mua-he-nho-an-bat-canh-suon-ham-ngo-ngot-mon-canh-ngon-de-lam-d61010.html"
+      }
+    ]
+  },
+  {
+    "name": "菌菇豆腐汤",
+    "file": "dish-7.jpg",
+    "candidates": [
+      {
+        "url": "https://afamilycdn.com/150157425591193600/2026/4/1/canh-miso-va-nam-1775056664002541136323.jpeg",
+        "source": "https://afamily.vn/4-cach-tuyet-voi-va-sieu-nhanh-de-nau-dau-phu-non-ngon-mem-min-va-hoan-hao-khi-an-kem-voi-com-236260401232155719.chn"
+      },
+      {
+        "url": "https://x0.ifengimg.com/res/2020/383062E05377B38A54C1266C1077B78D8B7FBF12_size68_w600_h389.jpeg",
+        "source": "https://ishare.ifeng.com/c/s/7wgXojtHDFh"
+      },
+      {
+        "url": "https://asset.oceans-nadia.com/upload/save_image/46/4623dd7817eb0e923ca749aa36504226.jpg?h=500&impolicy=cropwm&w=500",
+        "source": "https://oceans-nadia.com/user/386014/recipe/491314"
+      },
+      {
+        "url": "https://x0.ifengimg.com/res/2020/CB0AA6221C849B1415345F1AA610C80DC742146B_size29_w600_h400.jpeg",
+        "source": "https://ishare.ifeng.com/c/s/7wgXojtHDFh"
+      },
+      {
+        "url": "https://awsimages.detik.net.id/community/media/visual/2024/04/17/resep-sup-tofu-dan-jamur_43.jpeg?q=90&w=700",
+        "source": "https://food.detik.com/tahu-dan-tempe/d-7297841/resep-sup-tofu-dan-jamur-berkuah-gurih-cocok-untuk-makan-malam"
+      },
+      {
+        "url": "https://imgx.sonora.id/crop/0x0%3A0x0/x/photo/2023/10/14/6526907e86efajpg-20231014044350.jpg",
+        "source": "https://bangka.sonora.id/read/503917476/makanan-untuk-sakit-tenggorokan-berikut-cara-membuat-sup-telur-jahe"
+      },
+      {
+        "url": "https://cdn2.fptshop.com.vn/unsafe/Uploads/images/tin-tuc/163887/Originals/cdhn1.jpg",
+        "source": "https://fptshop.com.vn/tin-tuc/dien-may/20-cach-nau-canh-dau-hu-non-163887"
+      },
+      {
+        "url": "https://pic.rmb.bdstatic.com/bjh/250507/dump/fd080e2565c2d5e81a535f83a57cd1f9.jpeg?x-bce-process=image%2Fauto-orient%2Co_1%2Fresize%2Cw_1242%2Climit_1%2Fquality%2CQ_86%2Fformat%2Cf_auto",
+        "source": "https://m.baidu.com/bh/m/detail/ar_8709578026886981872?frsrcid=rec"
+      },
+      {
+        "url": "https://s1.cdn.jiaonizuocai.com/caipu/201911/2114/211441242367.jpg/NjAwX3JiMTM6MS81XzQwMA",
+        "source": "https://m.xiangha.com/caipu/103124428.html"
+      },
+      {
+        "url": "https://blog-imgs-174.fc2.com/d/t/1/dt125kazuo/20241107193646f74.jpg",
+        "source": "https://dt125kazuo.blog.fc2.com/blog-entry-6700.html"
+      }
+    ]
+  },
+  {
+    "name": "西红柿蛋汤",
+    "file": "dish-8.jpg",
+    "candidates": [
+      {
+        "url": "https://n.sinaimg.cn/sinakd10112/150/w500h450/20220517/9779-5cbcd1216fa9ef4c75a394e99777e30c.png",
+        "source": "https://k.sina.com.cn/article_6404148594_17db78d72001010eou.html"
+      },
+      {
+        "url": "https://pic.rmb.bdstatic.com/bjh/down/f3c91c0313d878c8792f07a8e85fd905.png?x-bce-process=image%2Fauto-orient%2Co_1%2Fresize%2Cw_1242%2Climit_1%2Fquality%2CQ_86%2Fformat%2Cf_auto",
+        "source": "https://health.baidu.com/m/detail/ar_10226448386161663540"
+      },
+      {
+        "url": "https://asset.oceans-nadia.com/upload/save_image/53/536e23b215a83fe066235f2da4c080d4.jpg?h=1000&impolicy=cropwm&w=1000",
+        "source": "https://oceans-nadia.com/user/259228/recipe/419852"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinacn20190906ac/266/w640h426/20190906/0550-ieftthx6491022.jpg",
+        "source": "https://k.sina.cn/article_2918442287_adf3e52f00100inzy.html"
+      },
+      {
+        "url": "https://q3.itc.cn/images01/20250101/72d7622a072d45bcb7d508596779afea.jpeg",
+        "source": "https://chihe.sohu.com/a/844221465_122136644"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinacn23/w1193h802/20180314/2f39-fyscsmv7444782.jpg",
+        "source": "https://k.sina.com.cn/article_6435943195_17f9cb31b001005sh1.html"
+      },
+      {
+        "url": "https://ksv-video-picture.cdn.bcebos.com/8477b620c4b870ed50fe7d448609f3784af294e8.jpg?x-bce-process=image%2Fresize%2Cm_lfit%2Cw_640%2Ch_360%2Climit_1%2Fformat%2Cf_auto%2Fquality%2Cq_80",
+        "source": "https://jingyan.baidu.com/article/656db918a58956a280249c50.html"
+      },
+      {
+        "url": "https://assets.st-note.com/production/uploads/images/13327795/picture_pc_0a9fa26f30842844f11f510c83b7d141.jpg?fit=bounds&height=2000&quality=85&width=2000",
+        "source": "https://note.com/kaorun/n/n734b1c495170"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinacn/w600h488/20171226/1f18-fypyuvc2849639.jpg",
+        "source": "https://k.sina.cn/article_6405471804_17dcbbe3c0010024am.html"
+      },
+      {
+        "url": "https://recipe.r10s.jp/recipe-space/d/strg/ctrl/3/7423867948b1bcd52d28c59002afbc05bccb7bfa.88.2.3.2.jpg?crop=1200%3A1200%3B%2A%2C%2A&fit=around%7C1200%3A1200&interpolation=lanczos-none",
+        "source": "https://recipe.rakuten.co.jp/recipe/1050013192/"
+      }
+    ]
+  },
+  {
+    "name": "香菇鸡汤面",
+    "file": "dish-9.jpg",
+    "candidates": [
+      {
+        "url": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/3c12a60ad6b14cb6815c2330e6597309~tplv-xv4ileqgde-resize-w%3A720.image",
+        "source": "https://m.baike.com/wikiid/1430843614189700095"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinacn/w571h498/20180120/31af-fyqtwzv0778661.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_6405743977_17dcfe569001004xhx.html?from=food"
+      },
+      {
+        "url": "https://img-global.cpcdn.com/recipes/5aa41dd7ba24eb27/1200x630cq70/photo.jpg",
+        "source": "https://cookpad.com/tw/%E6%90%9C%E5%B0%8B/%E9%9B%9E%E6%B9%AF%E9%BA%B5"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinakd20200722ac/166/w557h409/20200722/d891-iwtqvyk3096303.jpg",
+        "source": "https://k.sina.cn/article_7440007803_1bb75827b00100r0am.html"
+      },
+      {
+        "url": "https://assets.unileversolutions.com/recipes-v3/234526-default.jpg",
+        "source": "https://www.knorr.com/tw/r/%E5%85%83%E6%B0%A3%E9%A6%99%E8%8F%87%E8%94%A5%E8%8A%B1%E9%9B%9E%E6%B9%AF%E9%BA%B5%E7%B7%9A.html/234526"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/254558/049d55523b0d5ec3.jpg",
+        "source": "https://icook.tw/search/%E9%A6%99%E8%8F%87%E9%9B%9E%E6%B9%AF%E9%BA%B5/"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/step/cover/1323929/a1f124ee510e5ae4.jpg",
+        "source": "https://icook.tw/recipes/271608"
+      },
+      {
+        "url": "https://imgservice.suning.cn/uimg1/b2c/image/N9vXyvbdHWiX6B7NMtK-_A.jpg_800w_800h_4e_80Q_is",
+        "source": "https://product.suning.com/0000000000/11740706142.html"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/452312/449d11583ba8e128.jpg",
+        "source": "https://icook.tw/recipes/452312"
+      },
+      {
+        "url": "https://www.shengshidamy.cn/storage/topic/20240201/5ca277d29edc3feb5bb8ef81cdbf63ff.jpg",
+        "source": "https://www.shengshidamy.cn/home/article/details/i/15"
+      },
+      {
+        "url": "https://shoplineimg.com/5f327a399420db0014fe8377/67309534183200001091b814/800x.png",
+        "source": "https://www.healthyexpress.hk/en/products/mushroom-ingredient-pack-chicken-noodles-with-preserved-radish-and-shiitake"
+      },
+      {
+        "url": "https://m1.aboluowang.com/uploadfile/2020/0429/20200429091332896.jpg",
+        "source": "https://www.aboluowang.com/2020/0429/1443771.html"
+      }
+    ]
+  },
+  {
+    "name": "番茄鸡蛋面",
+    "file": "dish-10.jpg",
+    "candidates": [
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/296263/be8fae469c06ef70.jpg",
+        "source": "https://icook.tw/recipes/296263"
+      },
+      {
+        "url": "https://p3.itc.cn/images01/20220531/249753afc2e44d1089bb208262a90bab.jpeg",
+        "source": "https://www.sohu.com/a/552783710_120970258"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/recipe/cover/406729/1401afcf65065a66.jpg",
+        "source": "https://icook.tw/recipes/406729"
+      },
+      {
+        "url": "https://5b0988e595225.cdn.sohucs.com/q_70%2Cc_zoom%2Cw_640/images/20190818/f68b2220d06d46118ff779931485a222.jpeg",
+        "source": "https://www.sohu.com/a/334525625_120089494"
+      },
+      {
+        "url": "https://q2.itc.cn/images01/20240106/6c518d2789f5448d87e102e1ccab0650.jpeg",
+        "source": "https://www.sohu.com/a/749950767_115164"
+      },
+      {
+        "url": "https://jamesdiscover.tw/uploads/2026/01/13/da1d5faa20623510b4b0690c3d676866.webp",
+        "source": "https://jamesdiscover.tw/blog/560093"
+      },
+      {
+        "url": "https://static.xsite.com.cn/qiaobaike.com/images/2025/02/04/f9221e7290f5725b5c284dd9494824b2.jpg",
+        "source": "https://www.qiaobaike.com/changshi/9m3pYJoGR2.html"
+      },
+      {
+        "url": "https://p16-lemon8-va-sign.tiktokcdn-us.com/tos-maliva-p-0000/00e813add11543bbaf2476fde4fa2176~tplv-tej9nj120t-text-logo%3AQHBvcnRhMGZvcnR1bmE%3D%3Aq75.jpeg?lk3s=c7f08e79&source=lemon8_seo&x-expires=1775044800&x-signature=XGv5sv264g401gC%2BYZ1rfhnPdJo%3D",
+        "source": "https://www.lemon8-app.com/%40porta0fortuna/6960846412015829509?region=jp"
+      },
+      {
+        "url": "https://5b0988e595225.cdn.sohucs.com/q_70%2Cc_zoom%2Cw_640/images/20200402/10e5a6932f904740bb3537ed5f698e0b.jpeg",
+        "source": "https://www.sohu.com/a/385015932_648571"
+      },
+      {
+        "url": "https://cdn.tasteatlas.com/images/dishes/2a905bd32db54ede88d851b517323eab.jpg?w=600",
+        "source": "https://www.tasteatlas.com/fanqie-jidan-mian"
+      },
+      {
+        "url": "https://jamesdiscover.tw/uploads/2026/01/13/acde01fa9c39f1f629cf7c982e916a19.webp",
+        "source": "https://jamesdiscover.tw/blog/560093"
+      }
+    ]
+  },
+  {
+    "name": "葱油拌面",
+    "file": "dish-11.jpg",
+    "candidates": [
+      {
+        "url": "https://soyricefire.com/wp-content/uploads/2014/03/Shanghai-scallion-oil-noodles-2.jpg",
+        "source": "https://soyricefire.com/2014/03/09/shanghai-scallion-oil-noodles-%E8%91%B1%E6%B2%B9%E9%9D%A2/"
+      },
+      {
+        "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/58a/2f4/b47/957e5a5f8611fb319531d3b.jpg_480_0_3_e953.jpg",
+        "source": "https://www.dealmoon.com/post/761382"
+      },
+      {
+        "url": "https://shaper.fooday.app/width%3D1200%2Cquality%3D75%2Cformat%3Dauto/6VcttaYGjNS4w2FYvoRndu",
+        "source": "https://fooday.app/zh-TW/reviews/7mZHqddrnE6r6EfxwCGF49"
+      },
+      {
+        "url": "https://i.pinimg.com/originals/89/d3/71/89d371159de9d26764d0bd1b400d2d2b.jpg",
+        "source": "https://www.pinterest.com/pin/shanghai-spring-onion-oil-noodles--345369865197889132/"
+      },
+      {
+        "url": "https://nommii.com/cdn/shop/articles/sso-hero.jpg?v=1724848509&width=1100",
+        "source": "https://nommii.com/en-nl/blogs/education/history-of-soy-scallion-oil-noodles"
+      },
+      {
+        "url": "https://cdn.yamibuy.net/item/13318a8911797845525d89fd4c33e1cc_757x757.webp",
+        "source": "https://www.yami.com/zh/p/shao-wansheng-official-store-chinese-time-honored-brand-kai-yang-scallion-mixed-noodles-sauce-200g/3019164421"
+      },
+      {
+        "url": "https://stat.ameba.jp/user_images/20201011/16/sakura-ebi3/1b/36/j/o1007108014833226046.jpg",
+        "source": "https://ameblo.jp/sakura-ebi3/entry-12630836578.html"
+      },
+      {
+        "url": "https://images.deliveryhero.io/image/global-menu-service/FP_SG/vendor/p79z/product/8d1e4cf1-e91d-4594-94df-48dae11be2ff.jpg?width=%25s",
+        "source": "https://www.foodpanda.sg/chain/cr7aw/din-tai-fung"
+      },
+      {
+        "url": "https://img06.weeecdn.com/item/image/530/532/6E09551EDD3467AC.jpeg",
+        "source": "https://www.sayweee.com/en/product/-SongHeLou-Noodles-with-scallion-oil-1-box/2173752"
+      },
+      {
+        "url": "https://kenh14cdn.com/2018/7/18/hanh-la-2-15319131160561246459272.jpg",
+        "source": "https://kenh14.vn/nhung-mon-mi-vo-cung-dac-sac-chua-an-la-chua-toi-thuong-hai-2018071818402621.chn"
+      }
+    ]
+  },
+  {
+    "name": "炸酱面",
+    "file": "dish-12.jpg",
+    "candidates": [
+      {
+        "url": "https://img06.weeecdn.com/item/image/847/550/227C10FDECD0E1C8.jpeg",
+        "source": "https://www.sayweee.com/en/product/Zhajiangmian-Double-serving-of-handmade-noodles/2131398"
+      },
+      {
+        "url": "https://tgi12.jia.com/114/777/14777456.jpg",
+        "source": "https://www.jia.com/baike/barticle/2440.html"
+      }
+    ]
+  },
+  {
+    "name": "酸菜肉丝面",
+    "file": "dish-13.jpg",
+    "candidates": [
+      {
+        "url": "https://xiangpaishipin.com/uploads/allimg/161011/1-1610111530120-L.jpg",
+        "source": "https://www.xiangpaishipin.com/tesecaipin/32.html"
+      },
+      {
+        "url": "https://5b0988e595225.cdn.sohucs.com/q_70%2Cc_zoom%2Cw_640/images/20170929/9c75a326038b4202982152f43a3ec019.jpeg",
+        "source": "https://www.sohu.com/a/195453797_100023082"
+      },
+      {
+        "url": "https://pic9.sucaisucai.com/13/87/13587219_2.jpg",
+        "source": "https://www.sucaisucai.com/sucai/13587219.html"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinakd20210327ac/779/w966h613/20210327/fa93-kmvwsvy5738457.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_6939337708_19d9de3ec00100ykub.html?from=food"
+      },
+      {
+        "url": "https://assets.tmecosys.com/image/upload/t_web767x639/img/recipe/vimdb/162207_70-1179-2664-2664.jpg",
+        "source": "https://cookidoo.tw/recipes/recipe/zh-Hant/r109172"
+      },
+      {
+        "url": "https://tx-free-imgs.acfun.cn/newUpload/28264606_f51c94d20c944861a9f39974327e947b.jpeg?imageView2%2F1%2Fw%2F375%2Fh%2F211=&imageslim=",
+        "source": "https://m.acfun.cn/v/?ac=34813165"
+      },
+      {
+        "url": "https://p3-sdbk2-media.byteimg.com/tos-cn-i-xv4ileqgde/3548334047ad4c09b246a80345228160~tplv-xv4ileqgde-image.image",
+        "source": "https://m.baike.com/wikiid/4715921048357620196"
+      },
+      {
+        "url": "https://p2.itc.cn/q_70%2Ca_auto%2Cc_cut%2Cx_1%2Cy_0%2Cw_1198%2Ch_799/images01/20220123/9dde26c8ac9547bd81438902120a7f16.jpeg",
+        "source": "https://www.sohu.com/a/518593737_121287722"
+      },
+      {
+        "url": "https://assets.tmecosys.cn/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/66e91233-cd2f-4b07-9fcd-0f6bb2059260/Derivates/10782bf5-8d8b-4530-9a34-e047cce8dfd2.jpg",
+        "source": "https://cookidoo.com.cn/recipes/recipe/zh-CN/r649440"
+      },
+      {
+        "url": "https://tokyo-kitchen.icook.network/uploads/step/cover/2264076/c90ac148b52a5e10.jpg",
+        "source": "https://icook.tw/recipes/437569"
+      }
+    ]
+  },
+  {
+    "name": "鲜肉小笼包",
+    "file": "dish-14.jpg",
+    "candidates": [
+      {
+        "url": "https://p2.itc.cn/images01/20201201/3be2867f09c54487b12735204e162e90.jpeg",
+        "source": "https://www.sohu.com/a/435580419_99981412"
+      },
+      {
+        "url": "https://assets.st-note.com/img/1722693708346-WMuGDxrLg4.jpg?fit=bounds&height=2000&quality=85&width=2000",
+        "source": "https://note.com/h_l380/n/nd7b7408e456f"
+      },
+      {
+        "url": "https://cdn2.veltra.com/ptr/20190423034024_1219447824_14519_0.jpg?impolicy=custom&imwidth=1000",
+        "source": "https://www.veltra.com/jp/asia/china/shanghai/a/160667"
+      },
+      {
+        "url": "https://img.pchome.com.tw/cs/items/DBCX20A900BM2Q4/l000004_1714202813.jpg?width=640",
+        "source": "https://24h.pchome.com.tw/prod/DBCX20-A900BM2Q4"
+      },
+      {
+        "url": "https://nibble-images.b-cdn.net/nibble/original_images/1000013157.jpg",
+        "source": "https://www.nibble.id/xiao-long-bao/"
+      },
+      {
+        "url": "https://img.pchome.com.tw/cs/items/DBCX8VB900FRK9D/000001_1668745555.jpg",
+        "source": "https://24h.pchome.com.tw/prod/DBCX8V-B900FRK9D"
+      },
+      {
+        "url": "https://939bc8976d8979e105a6.cdn6.editmysite.com/uploads/b/939bc8976d8979e105a6a20a5b8119e6626b24f124dc0a9c8fa9fabc77140c2f/77_1724471264.jpg?optimize=medium&width=2400",
+        "source": "https://haochidumpling.square.site/"
+      },
+      {
+        "url": "https://s3.buy123.com.tw/options_image/1381062432931185658-QG8RWH1U.jpg",
+        "source": "https://www.buy123.com.tw/site/sku/2178095"
+      },
+      {
+        "url": "https://3002misikgwan.com/web/product/tiny/202312/8731b766c2bb6bf8a772880c9902be2b.jpg",
+        "source": "https://www.3002misikgwan.com/category/all/60/"
+      },
+      {
+        "url": "https://img.alicdn.com/bao/uploaded/i3/2200636413749/O1CN01fuzIrC1dZ5rm1h8RC_%21%212200636413749.jpg_500x500q90",
+        "source": "https://tao.hooos.com/goods_8va2V3gHntbjB08HgK8ibt8-QAnppRSJzAbQ3Gfb.html"
+      },
+      {
+        "url": "https://pic.nximg.cn/file/20240823/35478725_022526010123_2.jpg",
+        "source": "https://www.nipic.com/show/48065254.html"
+      },
+      {
+        "url": "https://img.yec.tw/cl/api/res/1.2/KGeH1qIjMaZofIKtgJbvcg--/YXBwaWQ9eXR3bWFsbDtoPTYwMDtxPTEwMDt3PTYwMA--/https%3A/img.yec.tw/fy/19b3/item/p1015242982395-item-17afxf4x0750x0750-m.jpg",
+        "source": "https://tw.buy.yahoo.com/gdsale/gdsale.asp?gdid=p1015242982395"
+      }
+    ]
+  },
+  {
+    "name": "白菜猪肉水饺",
+    "file": "dish-15.jpg",
+    "candidates": [
+      {
+        "url": "https://marufoods.net/cdn/shop/products/1_-_-1_65bc9984-c8b2-4da6-af47-bde16f40c853_x312%402x.jpg?v=1662540505",
+        "source": "https://marufoods.net/collections/monthlyspecial"
+      },
+      {
+        "url": "https://recipe.r10s.jp/recipe-space/d/strg/ctrl/3/2f3ccf8a1530f483912cb6176b9521172944255c.76.2.3.2.jpg?crop=600%3A600%3B%2A%2C%2A&fit=around%7C600%3A600&interpolation=lanczos-none",
+        "source": "https://recipe.rakuten.co.jp/recipe/1200005041/"
+      },
+      {
+        "url": "https://cp1.douguo.com/upload/caiku/c/2/f/750_c2ac2b893c58b50c3ce84629b66b38ef.jpg",
+        "source": "https://m.douguo.com/cookbook/1720610.html"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/front/296/w640h456/20190213/4qIp-hswimzy9016699.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_6499933574_1836d1d8600100euky.html"
+      },
+      {
+        "url": "https://p5.itc.cn/q_70%2Ca_auto%2Cc_cut%2Cx_0%2Cy_0%2Cw_1956%2Ch_1304/images01/20221106/d19aa962c6b34b2fa853403dc6fc949b.jpeg",
+        "source": "https://www.sohu.com/a/603146200_100140727"
+      },
+      {
+        "url": "https://m1.aboluowang.com/uploadfile/2020/1104/20201104074458298.jpg",
+        "source": "https://www.aboluowang.com/2020/1104/1519564.html"
+      },
+      {
+        "url": "https://k.sinaimg.cn/n/sinakd10113/280/w640h440/20211031/9911-1500f464fab1a218960d1cda5842a321.jpg/w700d1q75cms.jpg",
+        "source": "https://k.sina.cn/article_7495363191_1bec22a7700101j2pg.html"
+      },
+      {
+        "url": "https://cdn-ak.f.st-hatena.com/images/fotolife/a/ara_pro/20190703/20190703230533.jpg",
+        "source": "https://ara-pro.hatenablog.com/entry/2011/02/26/020202"
+      },
+      {
+        "url": "https://cc.tvbs.com.tw/img/program/upload/2023/02/24/20230224075926-01f2746a.jpg",
+        "source": "https://supertaste.tvbs.com.tw/infocard/24607"
+      },
+      {
+        "url": "https://imgservice.suning.cn/uimg1/b2c/image/jOHzjGVSBvPCN6I4BbFf2Q.jpg",
+        "source": "https://product.suning.com/0000000000/12205307791.html"
+      },
+      {
+        "url": "https://static.foodtalks.cn/company/product/image/ec89b8b67aac5c1583b3e662578453ab0d2a.jpg",
+        "source": "https://www.foodtalks.cn/product/11357"
+      }
+    ]
+  },
+  {
+    "name": "韭菜鸡蛋水饺",
+    "file": "dish-16.jpg",
+    "candidates": [
+      {
+        "url": "https://commimg.pddpic.com/monica/2023-11-01/eda7f48f-e6b2-4563-808b-ab96e98355eb.jpeg",
+        "source": "https://www.guo-xia.com/p/10936.html"
+      },
+      {
+        "url": "https://p3.itc.cn/images01/20230623/28ae814a6c814c81999b6385a32dd5d6.jpeg",
+        "source": "https://www.sohu.com/a/689703615_120969605"
+      },
+      {
+        "url": "https://pic1.zhimg.com/v2-496bfc3a23a9714c04d32cd7b3062853_720w.jpg?source=172ae18b",
+        "source": "https://zhuanlan.zhihu.com/p/694000656"
+      },
+      {
+        "url": "https://n.sinaimg.cn/sinacn10113/155/w497h458/20190920/9f4c-iewtemz5922761.png",
+        "source": "https://k.sina.cn/article_5992899671_16534645700100jg2t.html"
+      },
+      {
+        "url": "https://huahuamaoyi.jp/123/html/upload/save_image/1217130934_61bc0d7ed5a6d.jpg",
+        "source": "https://huahuamaoyi.jp/123/products/detail/698"
+      },
+      {
+        "url": "https://cp1.douguo.com/upload/caiku/7/d/f/750_7d533ee3161cdac2a33ad67d41d64aaf.jpg",
+        "source": "https://m.douguo.com/cookbook/1709874"
+      },
+      {
+        "url": "https://www.moranbong.co.jp/tuqro/images/20251101tti.png",
+        "source": "https://www.moranbong.co.jp/tuqro/tri/detail/gyoza_secret_44.html"
+      }
+    ]
+  },
+  {
+    "name": "宫保鸡丁盖饭",
+    "file": "kungpao.jpg",
+    "candidates": [
+      {
+        "url": "https://rasamalaysia.com/wp-content/uploads/2007/11/kung-pao-chicken1.jpg",
+        "source": "https://rasamalaysia.com/kung-pao-chicken/"
+      }
+    ]
+  },
+  {
+    "name": "土豆炖牛肉盖饭",
+    "file": "beef-potato.jpg",
+    "candidates": [
+      {
+        "url": "https://p9.itc.cn/q_70/images03/20220530/c23549a605774d3599ecfd7827faa3f9.png",
+        "source": "https://www.sohu.com/a/552577994_121124450"
+      }
+    ]
+  },
+  {
+    "name": "鱼香肉丝盖饭",
+    "file": "pork-rice.jpg",
+    "candidates": [
+      {
+        "url": "https://assets.tmecosys.cn/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/02a10642-736e-4dbd-bbb5-f1d812625c23/Derivates/83cda7f0-9869-497c-a781-0e7e757fb474.jpg",
+        "source": "https://cookidoo.com.cn/recipes/recipe/zh-CN/r553921"
+      }
+    ]
+  }
+]
