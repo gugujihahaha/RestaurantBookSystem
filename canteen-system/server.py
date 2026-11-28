@@ -182,6 +182,16 @@ def cancellable(order):
 
 
 def place_order(db, user, data):
+    request_id = data.get("request_id")
+    payload = json.dumps({key: value for key, value in data.items() if key != "request_id"}, sort_keys=True, ensure_ascii=False)
+    if request_id is not None:
+        require(isinstance(request_id, str) and 8 <= len(request_id) <= 100, "请求编号无效")
+        previous = db.execute("SELECT * FROM order_requests WHERE student_id=? AND request_id=?",
+                              (user["id"], request_id)).fetchone()
+        if previous:
+            require(previous["payload"] == payload, "请求编号已用于其他订单", 409)
+            order = db.execute("SELECT id,code FROM orders WHERE id=?", (previous["order_id"],)).fetchone()
+            return dict(order)
     start = moment(data, "pickup_start")
     end = start + SLOT
     items = data.get("items")
@@ -231,6 +241,8 @@ def place_order(db, user, data):
         db.execute("UPDATE offers SET remaining=remaining-? WHERE id=?", (quantity, offer_id))
         db.execute("INSERT INTO order_items(order_id,offer_id,name,price,quantity,spice,flavor,note,sweetness,ice) VALUES(?,?,?,?,?,?,?,?,?,?)",
                    (order_id, offer_id, offer["name"], offer["price"], quantity, *preferences[offer_id]))
+    if request_id is not None:
+        db.execute("INSERT INTO order_requests VALUES(?,?,?,?)", (user["id"], request_id, payload, order_id))
     return {"id": order_id, "code": code}
 
 
@@ -303,7 +315,7 @@ def dispatch(db, user, method, path, data):
         if path == "/api/admin" and role == "admin":
             return {
                 "stalls": rows(db, "SELECT * FROM stalls ORDER BY id"),
-                "staff": rows(db, """SELECT u.id,u.username,u.name,u.stall_id,u.active,s.name AS stall_name
+                "staff": rows(db, """SELECT u.id,u.username,u.name,u.stall_id,u.active,u.managed_canteen,s.name AS stall_name
                          FROM users u JOIN stalls s ON s.id=u.stall_id WHERE u.role='staff' ORDER BY u.id"""),
                 "complaints": rows(db, """SELECT c.*,u.name AS student_name FROM complaints c
                          JOIN users u ON u.id=c.student_id ORDER BY c.id DESC"""),
@@ -418,23 +430,40 @@ def act_on_order(db, user, order, data):
 def admin_action(db, path, data):
     if path == "/api/admin/stall":
         name = string(data, "name", 80)
+        existing = db.execute("SELECT * FROM stalls WHERE id=?", (data.get("id"),)).fetchone() if "id" in data else None
+        require("id" not in data or existing is not None, "档口不存在", 404)
+        canteen = data.get("canteen", existing["canteen"] if existing else "")
+        require(canteen in ("一食堂", "二食堂", "小时代食堂"), "请选择食堂")
+        floor = integer(data, "floor", 1, 2) if "floor" in data else (existing["floor"] if existing else 1)
+        require(canteen != "小时代食堂" or floor == 1, "小时代仅设一楼")
+        if existing and existing["canteen"] != canteen:
+            require(not db.execute("SELECT 1 FROM orders WHERE stall_id=? AND status NOT IN ('completed','cancelled','expired')",
+                                   (existing["id"],)).fetchone(), "存在进行中订单，不能变更食堂", 409)
+            require(not db.execute("SELECT 1 FROM users WHERE stall_id=? AND managed_canteen<>''",
+                                   (existing["id"],)).fetchone(), "请先调整绑定该窗口的负责人", 409)
         if "id" not in data:
-            db.execute("INSERT INTO stalls(name) VALUES (?)", (name,))
+            db.execute("INSERT INTO stalls(name,canteen,floor) VALUES (?,?,?)", (name,canteen,floor))
         else:
-            result = db.execute("UPDATE stalls SET name=?,active=? WHERE id=?",
-                                (name, integer(data, "active", 0, 1), integer(data, "id")))
+            result = db.execute("UPDATE stalls SET name=?,active=?,canteen=?,floor=? WHERE id=?",
+                                (name, integer(data, "active", 0, 1), canteen, floor, integer(data, "id")))
             require(result.rowcount, "档口不存在", 404)
     elif path == "/api/admin/staff":
         name = string(data, "name", 80)
         stall = integer(data, "stall_id")
-        require(db.execute("SELECT 1 FROM stalls WHERE id=?", (stall,)).fetchone(), "档口不存在", 404)
+        target = db.execute("SELECT * FROM stalls WHERE id=?", (stall,)).fetchone()
+        require(target, "档口不存在", 404)
+        previous = db.execute("SELECT * FROM users WHERE id=? AND role='staff'", (data.get("id"),)).fetchone() if "id" in data else None
+        managed = data.get("managed_canteen", previous["managed_canteen"] if previous else "")
+        require(managed in ("", "一食堂", "二食堂", "小时代食堂"), "负责人食堂无效")
+        require(not managed or target["canteen"] == managed, "负责食堂必须与绑定窗口所属食堂一致")
         if "id" not in data:
             password = string(data, "password", 100)
             require(len(password) >= 5, "密码至少需要 5 个字符")
-            create_user(db, string(data, "username", 40), name, "staff", password, stall)
+            user_id = create_user(db, string(data, "username", 40), name, "staff", password, stall)
+            db.execute("UPDATE users SET managed_canteen=? WHERE id=?", (managed,user_id))
         else:
-            result = db.execute("UPDATE users SET name=?,stall_id=?,active=? WHERE id=? AND role='staff'",
-                                (name, stall, integer(data, "active", 0, 1), integer(data, "id")))
+            result = db.execute("UPDATE users SET name=?,stall_id=?,active=?,managed_canteen=? WHERE id=? AND role='staff'",
+                                (name, stall, integer(data, "active", 0, 1), managed, integer(data, "id")))
             require(result.rowcount, "工作人员不存在", 404)
             if data["active"] == 0:
                 db.execute("DELETE FROM sessions WHERE user_id=?", (data["id"],))
@@ -543,7 +572,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         static = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-                  "/style.css": ("style.css", "text/css")}
+                  "/style.css": ("style.css", "text/css"), "/finish.css": ("finish.css", "text/css")}
         if path in static:
             filename, mime = static[path]
             self.respond(200, (ROOT / "web" / filename).read_bytes(), mime + "; charset=utf-8")

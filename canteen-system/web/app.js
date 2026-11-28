@@ -7,7 +7,7 @@ const states = {
   ready: "待取餐", completed: "已完成", cancelled: "已取消", expired: "超时未取",
 };
 const tabs = {
-  student: {menu: "查看菜单", orders: "我的订单", favorites: "我的收藏", stalls: "档口与评价", complaints: "我的投诉"},
+  student: {account: "个人中心", home: "首页", menu: "点餐", orders: "我的订单", favorites: "我的收藏", stalls: "档口与评价", complaints: "我的投诉"},
   staff: {orders: "订单处理", offers: "供应管理", profile: "档口资料"},
   admin: {stats: "运营统计", stalls: "档口管理", staff: "人员管理", complaints: "投诉处理"},
 };
@@ -64,6 +64,7 @@ async function api(path, body) {
 }
 
 function loginView(register = false) {
+  document.querySelector(".top-inner > .workspace-nav")?.remove();
   identity.innerHTML = "";
   app.innerHTML = `<div class="auth-layout"><section class="auth-intro"><small>校园食堂餐品预订</small><h1>校园用餐服务</h1><p>提前预订餐品，按预约时段到档口取餐。</p><ul><li>查看各档口菜单与供应余量</li><li>自选口味、辣度和取餐时间</li><li>跟踪备餐进度，凭取餐码取餐</li></ul><p class="muted">工作人员与管理员使用分配的账号登录，系统根据账号权限进入对应工作台。</p></section>
     <section class="panel login"><h2>${register ? "注册学生账号" : "账号登录"}</h2>
@@ -89,7 +90,7 @@ function foodPhoto(name) {
 function saveCart() {
   if (!state.user) return;
   try {
-    localStorage.setItem("canteen-cart-" + state.user.id, JSON.stringify({items:[...state.cart], pickup:state.pickup || "", preferences:state.preferences}));
+    localStorage.setItem("canteen-cart-" + state.user.id, JSON.stringify({items:[...state.cart], pickup:state.pickup || "", preferences:state.preferences, pendingOrder:state.pendingOrder}));
   } catch { /* 浏览器存储不可用时继续支持本次会话。 */ }
 }
 
@@ -109,6 +110,11 @@ function foodCategory(name) {
 
 function isFavorite(stall, name = "") {
   return (state.community?.favorites || []).some(item => item.stall_id === stall && item.dish_name === name);
+}
+
+function favoriteHeart(offer) {
+  const saved = isFavorite(offer.stall_id, offer.name);
+  return `<button class="favorite-heart" data-favorite="${offer.stall_id}" data-dish="${esc(offer.name)}" aria-label="${saved ? "取消收藏" : "收藏"}${esc(offer.name)}" title="${saved ? "取消收藏" : "收藏"}" aria-pressed="${saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button>`;
 }
 
 function favoriteButton(stall, name = "") {
@@ -131,6 +137,21 @@ function communityView(favoritesOnly = false) {
       <button class="secondary" data-open-menu="${stall.id}">查看供应菜单</button>
       <details><summary>查看评价（${reviews.length}）</summary>${reviews.map(review => `<div class="review-entry"><small>${esc(review.order_date)} · 已完成订单</small><p>餐品 ${review.food} / 5 · 服务 ${review.service} / 5</p><p>${esc(review.comment)}</p></div>`).join("") || "暂无评价"}</details></article>`;
   }).join("") || empty("还没有收藏，可在菜单中收藏餐品或档口。")}</div>`;
+}
+
+function homeView() {
+  const available = state.offers.filter(offer => offer.remaining > 0 && new Date(offer.cutoff) > new Date());
+  const unique = [...new Map(available.filter(offer => foodPhoto(offer.name)).map(offer => [offer.name,offer])).values()];
+  const lead = unique.find(offer => offer.name === "番茄炒蛋盖饭") || unique.find(offer => foodCategory(offer.name) === "米饭") || unique[0];
+  const card = offer => `<article class="home-food-wrap">${favoriteHeart(offer)}<button class="home-food" data-home-offer="${offer.id}"><div><img src="/assets/${foodPhoto(offer.name)}.jpg" alt="${esc(offer.name)}" loading="lazy"><small>图片仅供参考</small></div><span><strong>${esc(offer.name)}</strong><small>${esc(offer.canteen)} · ${mealName(offer)}</small><b>${money(offer.price)}</b></span></button></article>`;
+  const drink = unique.find(offer => foodCategory(offer.name) === "茶饮");
+  const featured = [lead, drink].filter(Boolean);
+  return `<div class="food-home"><div class="home-heading"><div><p>好好吃饭，从这一餐开始</p><h1>今天，想吃点什么？</h1><span>饭菜、面点、小食与茶饮，提前选好，到点取餐。</span></div><button class="secondary" data-tab="menu">浏览全部餐品 <span aria-hidden="true">↗</span></button></div><section class="home-feature" aria-label="餐品展示">${featured.map(offer => `<button class="feature-tile" data-home-offer="${offer.id}"><img src="/assets/${foodPhoto(offer.name)}.jpg" alt="${esc(offer.name)}"><span><strong>${esc(offer.name)}</strong><small>${esc(offer.canteen)} · ${money(offer.price)} · 查看餐品 →</small></span></button>`).join("")}</section>
+    <div class="home-canteens">${["一食堂","二食堂","小时代食堂"].map(name => `<button data-home-canteen="${name}"><strong>${name}</strong><span>${name === "小时代食堂" ? "一楼 · 小食、茶饮、甜品" : "一楼 / 二楼 · 饭菜、面点、小食"} →</span></button>`).join("")}</div>
+    ${[["饭菜与面点",["米饭","面点"]],["小食与甜品",["小食","甜品"]],["奶茶与果茶",["茶饮"]]].map(([title,categories]) => {
+      const items = categories.flatMap(category => unique.filter(offer => foodCategory(offer.name) === category).slice(0, categories.length > 1 ? 4 : 8));
+      return items.length ? `<section class="home-food-section"><div class="section-heading"><h2>${title}</h2><button class="secondary" data-home-category="${categories[0]}">查看菜单 →</button></div><div class="home-food-grid">${items.map(card).join("")}</div></section>` : "";
+    }).join("")}</div>`;
 }
 
 function menuView() {
@@ -194,7 +215,7 @@ function menuView() {
     <div class="menu-options"><label class="availability-check"><input id="filter-available" type="checkbox" ${state.availableOnly ? "checked" : ""}>仅看可预订</label><label>排序<select id="filter-sort">${option("", "默认顺序", state.sort)}${option("price-up", "价格从低到高", state.sort)}${option("price-down", "价格从高到低", state.sort)}</select></label></div>
     <div class="category-tabs">${["", "米饭", "面点", "汤羹", "小食", "茶饮", "甜品"].map(category => `<button class="secondary" data-category="${category}" aria-pressed="${(state.category || "") === category}">${category || "全部餐品"}</button>`).join("")}<span>找到 ${visible.length} 款餐品</span></div>
     <div class="stack">${menus || empty("没有找到符合条件的餐品，请调整日期、分类或搜索词。")}</div>
-    </section><aside class="sticky"><div id="cart" class="panel"></div><section class="pickup-help"><h3>取餐小提醒</h3><p>下单后可在「我的订单」查看备餐进度与取餐码。</p><p>在预约时段到对应档口，向工作人员出示取餐码。</p><details><summary>什么时候可以取消？</summary><p>待接单或已接单时，且在预订截止前可取消。开始备餐后请联系档口。</p></details></section></aside></div>
+    </section><dialog id="cart-drawer" aria-labelledby="cart-drawer-title"><div class="drawer-toolbar"><div><small>预约自取</small><h2 id="cart-drawer-title">确认你的这一餐</h2></div><button class="drawer-close" data-cart-close aria-label="关闭购物车">×</button></div><div id="cart" class="panel"></div><p class="drawer-help">预订后，在“我的订单”查看取餐码与备餐进度。</p></dialog></div>
     `;
 }
 
@@ -205,14 +226,14 @@ function cartView() {
   const sum = [...state.cart].reduce((sum, [id, quantity]) => sum + (state.offers.find(offer => offer.id === id)?.price || 0) * quantity, 0);
   const bar = document.createElement("div");
   bar.id = "bottom-cart";
-  bar.innerHTML = `<button data-cart-open>购物车 · ${count} 份 <strong>${money(sum)}</strong><span>查看餐品与取餐时间 ↑</span></button>`;
+  bar.innerHTML = `<button data-cart-open><span class="cart-bar-count">${count}</span><span class="cart-bar-label">我的购物车<small>${count ? "已选 " + count + " 份餐品" : "选好餐品，预约自取"}</small></span><strong>${money(sum)}</strong><span class="cart-bar-go">查看购物车 ↑</span></button>`;
   app.append(bar);
   const cart = document.querySelector("#cart");
   if (!cart) return;
   const items = [...state.cart].map(([id, quantity]) => [state.offers.find(offer => offer.id === id), quantity])
     .filter(([offer]) => offer);
   if (!items.length) {
-    cart.innerHTML = '<h2>我的餐袋</h2><div class="empty-cart"><span aria-hidden="true">＋</span><p>餐袋还是空的</p><small>选几样喜欢的，预约到档口取餐。</small></div>';
+    cart.innerHTML = '<div class="cart-heading"><h2>我的购物车</h2><span>0 份</span></div><div class="empty-cart"><span aria-hidden="true">♧</span><p>把喜欢的美味装进来</p><small>选择餐品与口味，预约你的下一餐。</small></div><div class="cart-empty-footer">到店自取 · 按预约时段取餐</div>';
     return;
   }
   const first = Math.max(...items.map(([offer]) => Date.parse(offer.pickup_from)));
@@ -225,13 +246,13 @@ function cartView() {
     }
   }
   const total = items.reduce((sum, [offer, quantity]) => sum + offer.price * quantity, 0);
-  cart.innerHTML = `<h2>我的餐袋</h2><p class="muted">${esc(items[0][0].stall_name)}</p>
-    <div class="stack">${items.map(([offer, quantity]) => `<div class="between">
-      <span>${esc(offer.name)}<small class="cart-item-price">${money(offer.price * quantity)}</small></span><div class="actions"><button class="secondary" data-adjust="${offer.id}" data-delta="-1" aria-label="减少${esc(offer.name)}">−</button><span>${quantity}</span><button class="secondary" data-adjust="${offer.id}" data-delta="1" aria-label="增加${esc(offer.name)}">＋</button></div><button class="secondary" data-remove="${offer.id}">移除</button>
-      </div><div class="cart-preferences">${foodCategory(offer.name) === "茶饮" ? `<label>糖度<select data-pref="sweetness" data-id="${offer.id}">${["标准","无糖","三分糖","五分糖","七分糖","全糖"].map(value => option(value,value,state.preferences[offer.id]?.sweetness || "标准")).join("")}</select></label><label>冰量<select data-pref="ice" data-id="${offer.id}">${["标准","正常冰","少冰","去冰","常温","热饮"].map(value => option(value,value,state.preferences[offer.id]?.ice || "标准")).join("")}</select></label>` : `<label>辣度<select data-pref="spice" data-id="${offer.id}">${["标准","不辣","微辣","中辣","重辣"].map(value => option(value,value,state.preferences[offer.id]?.spice || "标准")).join("")}</select></label><label>口味<select data-pref="flavor" data-id="${offer.id}">${["标准","清淡","少盐","少油"].map(value => option(value,value,state.preferences[offer.id]?.flavor || "标准")).join("")}</select></label>` }<label class="cart-note">备注<input data-pref="note" data-id="${offer.id}" maxlength="200" placeholder="如不放葱，请与档口确认能否满足" value="${esc(state.preferences[offer.id]?.note || "")}"></label></div>`).join("")}</div>
-    <div class="between cart-total"><span>合计</span><strong class="price">${money(total)}</strong></div>
+  cart.innerHTML = `<div class="cart-heading"><h2>我的购物车</h2><span>${count} 份</span></div><div class="cart-store"><span class="cart-pickup-badge">到店自取</span><p>${esc(items[0][0].stall_name)}</p></div>
+    <div class="cart-products">${items.map(([offer, quantity]) => `<article class="cart-product"><div class="cart-product-main"><img src="/assets/${foodPhoto(offer.name)}.jpg" alt="${esc(offer.name)}">
+      <div class="cart-product-name"><strong>${esc(offer.name)}</strong><small>单价 ${money(offer.price)}</small><b>${money(offer.price * quantity)}</b></div><div class="quantity-stepper"><button class="secondary" data-adjust="${offer.id}" data-delta="-1" aria-label="减少${esc(offer.name)}">−</button><span>${quantity}</span><button class="secondary" data-adjust="${offer.id}" data-delta="1" aria-label="增加${esc(offer.name)}">＋</button></div><button class="cart-remove" data-remove="${offer.id}" aria-label="移除${esc(offer.name)}">移除</button>
+      </div><details class="cart-customize"><summary>口味与备注 <span>${esc((foodCategory(offer.name) === "茶饮" ? [state.preferences[offer.id]?.sweetness || "标准糖度", state.preferences[offer.id]?.ice || "标准冰量"] : [state.preferences[offer.id]?.spice || "标准辣度", state.preferences[offer.id]?.flavor || "标准口味"]).join(" · "))}${state.preferences[offer.id]?.note ? " · 有备注" : ""}</span></summary><div class="cart-preferences">${foodCategory(offer.name) === "茶饮" ? `<label>糖度<select data-pref="sweetness" data-id="${offer.id}">${["标准","无糖","三分糖","五分糖","七分糖","全糖"].map(value => option(value,value,state.preferences[offer.id]?.sweetness || "标准")).join("")}</select></label><label>冰量<select data-pref="ice" data-id="${offer.id}">${["标准","正常冰","少冰","去冰","常温","热饮"].map(value => option(value,value,state.preferences[offer.id]?.ice || "标准")).join("")}</select></label>` : `<label>辣度<select data-pref="spice" data-id="${offer.id}">${["标准","不辣","微辣","中辣","重辣"].map(value => option(value,value,state.preferences[offer.id]?.spice || "标准")).join("")}</select></label><label>口味<select data-pref="flavor" data-id="${offer.id}">${["标准","清淡","少盐","少油"].map(value => option(value,value,state.preferences[offer.id]?.flavor || "标准")).join("")}</select></label>` }<label class="cart-note">备注<input data-pref="note" data-id="${offer.id}" maxlength="200" placeholder="如不放葱，请与档口确认能否满足" value="${esc(state.preferences[offer.id]?.note || "")}"></label></div></details></article>`).join("")}</div>
+    <div class="between cart-total"><span>餐品合计<small>共 ${count} 份 · 到店自取</small></span><strong class="price">${money(total)}</strong></div>
     ${slots.length ? `<form data-form="order"><label>取餐时段<select name="pickup_start">${slots.join("")}</select></label>
-      <button>核对并提交预订</button><small>提交成功后模拟扣款，请确认档口与取餐时间。</small></form>` : "<p>所选餐品没有共同的取餐时段。</p>"}`;
+      <button class="cart-checkout">提交预订 <span>${money(total)} →</span></button><small>提交成功后模拟扣款，请确认档口与取餐时间。</small></form>` : "<p>所选餐品没有共同的取餐时段。</p>"}`;
 }
 
 function orderButton(order, action, label, style = "secondary") {
@@ -274,14 +295,25 @@ function orderDetails(order) {
     ${order.food ? `<p>餐品 ${order.food} 分 · 服务 ${order.service} 分 · ${esc(order.comment)}</p>` : ""}`;
 }
 
+function accountView(orders) {
+  const active = orders.filter(order => ["pending","accepted","preparing","ready"].includes(order.status));
+  const ready = orders.filter(order => order.status === "ready");
+  const completed = orders.filter(order => order.status === "completed");
+  const favorites = state.community?.favorites || [];
+  return `<div class="account-page"><section class="account-profile"><div class="account-avatar" aria-hidden="true">${esc(state.user.name.slice(0,1))}</div><div><h2>${esc(state.user.name)}</h2><p>学生账号 · 校园食堂餐品预订</p></div><button class="secondary" data-logout>退出登录</button></section>
+    <section class="panel"><div class="between"><h3>我的订餐</h3><button class="secondary" data-tab="orders">全部订单 →</button></div><div class="account-stats"><button data-account-orders="active"><strong>${active.length}</strong><span>进行中</span></button><button data-account-orders="ready"><strong>${ready.length}</strong><span>待取餐</span></button><button data-account-orders="completed"><strong>${completed.length}</strong><span>已完成</span></button></div></section>
+    <section class="account-services"><button data-tab="favorites"><span class="account-service-icon" aria-hidden="true">♡</span><strong>我的收藏</strong><small>${favorites.length} 项收藏 · 查看喜欢的餐品与档口</small><span aria-hidden="true">→</span></button><button data-tab="stalls"><span class="account-service-icon" aria-hidden="true">⌂</span><strong>档口与评价</strong><small>查看档口信息、取餐说明和评价</small><span aria-hidden="true">→</span></button><button data-tab="complaints"><span class="account-service-icon" aria-hidden="true">✉</span><strong>投诉与反馈</strong><small>提交问题，查看处理进度与回复</small><span aria-hidden="true">→</span></button></section>
+    <p class="muted account-tip">餐品制作及取餐进度可在“我的订单”中查看，请按预约时段到对应档口取餐。</p></div>`;
+}
+
 function ordersView(orders) {
   const selected = state.orderStatus || "";
-  const visible = orders.filter(order => !selected || order.status === selected);
+  const visible = orders.filter(order => !selected || (selected === "active" ? ["pending","accepted","preparing","ready"].includes(order.status) : order.status === selected));
   return `<div class="between"><h2>${state.user.role === "student" ? "我的订单" : "档口订单"}</h2>
       <button class="secondary" data-refresh>刷新订单</button></div>
     <div class="order-filters" aria-label="订单状态">
-      ${[["", "全部"], ...Object.entries(states)].map(([status, label]) =>
-        `<button class="secondary" data-status="${status}" aria-pressed="${selected === status}">${label} <span>${orders.filter(order => !status || order.status === status).length}</span></button>`).join("")}
+      ${[["", "全部"], ["active", "进行中"], ...Object.entries(states)].map(([status, label]) =>
+        `<button class="secondary" data-status="${status}" aria-pressed="${selected === status}">${label} <span>${orders.filter(order => !status || (status === "active" ? ["pending","accepted","preparing","ready"].includes(order.status) : order.status === status)).length}</span></button>`).join("")}
     </div>
     <div class="stack">${visible.map(order => `<article class="card stack">
       <div class="between"><h3>订单 #${order.id} · ${esc(state.user.role === "student" ? order.stall_name : order.student_name)}</h3>
@@ -340,12 +372,19 @@ function activeSelect(active) {
   return `<label>状态<select name="active">${option(1, "启用", active)}${option(0, "停用", active)}</select></label>`;
 }
 
+function canteenField(selected = "一食堂", key = "canteen") {
+  return `<label>${key === "canteen" ? "所属食堂" : "负责人范围"}<select name="${key}">${(key === "managed_canteen" ? ["", "一食堂", "二食堂", "小时代食堂"] : ["一食堂", "二食堂", "小时代食堂"]).map(name => option(name,name || "仅绑定窗口",selected)).join("")}</select></label>`;
+}
+function floorField(selected = 1) {
+  return `<label>楼层<select name="floor">${[1,2].map(floor => option(floor,floor+"楼",selected)).join("")}</select></label>`;
+}
+
 function stallsView(stalls) {
   return `<div class="columns"><section class="stack"><h2>档口列表</h2>${stalls.map(stall => `<div class="panel">
     <form data-form="stall" data-id="${stall.id}"><label>档口名称<input name="name" value="${esc(stall.name)}" maxlength="80" required></label>
-    ${activeSelect(stall.active)}<button>保存档口</button></form></div>`).join("")}</section>
+    ${canteenField(stall.canteen)}${floorField(stall.floor)}${activeSelect(stall.active)}<button>保存档口</button></form></div>`).join("")}</section>
     <section class="panel"><h2>新增档口</h2><form data-form="stall">
-      <label>档口名称<input name="name" maxlength="80" required></label><button>新增档口</button>
+      <label>档口名称<input name="name" maxlength="80" required></label>${canteenField()}${floorField()}<button>新增档口</button>
     </form></section></div>`;
 }
 
@@ -355,12 +394,12 @@ function staffView(staff, stalls) {
   return `<div class="columns"><section class="stack"><h2>工作人员列表</h2>${staff.map(person => `<div class="panel">
     <p class="muted">登录账号 ${esc(person.username)}</p>
     <form data-form="staff" data-id="${person.id}"><label>显示名称<input name="name" value="${esc(person.name)}" maxlength="80" required></label>
-    ${stallSelect(person.stall_id)}${activeSelect(person.active)}<button>保存账号</button></form></div>`).join("")}</section>
+    ${stallSelect(person.stall_id)}${canteenField(person.managed_canteen,"managed_canteen")}${activeSelect(person.active)}<button>保存账号</button></form></div>`).join("")}</section>
     <section class="panel"><h2>新建工作人员账号</h2><form data-form="staff">
       <label>登录账号<input name="username" maxlength="40" required></label>
       <label>显示名称<input name="name" maxlength="80" required></label>
       <label>初始密码<input name="password" type="password" minlength="5" maxlength="100" required></label>
-      ${stallSelect()}<button>创建账号</button></form></section></div>`;
+      ${stallSelect()}${canteenField("","managed_canteen")}<button>创建账号</button></form></section></div>`;
 }
 
 function complaintsView(complaints, admin) {
@@ -395,15 +434,17 @@ async function render() {
     staff: user.stall_name,
     admin: "食堂管理",
   }[role];
-  const nav = Object.entries(tabs[role]).map(([id, name]) =>
-    `<button data-tab="${id}" aria-pressed="${id === tab}">${name}</button>`).join("");
-  app.innerHTML = `<h1 class="page-title">${esc(title)}</h1>
+  const navButton = ([id,name]) => `<button data-tab="${id}" aria-pressed="${id === tab}">${name}</button>`;
+  const nav = Object.entries(tabs[role]).filter(([id]) => role !== "student" || ["home","menu","orders","account"].includes(id)).sort(([a],[b]) => role === "student" ? ["home","menu","orders","account"].indexOf(a) - ["home","menu","orders","account"].indexOf(b) : 0).map(navButton).join("");
+  app.innerHTML = `${role === "student" ? "" : `<h1 class="page-title">${esc(title)}</h1>`}
     ${user.managed_canteen ? `<section class="panel manager-window"><strong>${esc(user.managed_canteen)}总负责人</strong><label>当前管理窗口<select id="manager-window">${windows.map(window => option(window.id,window.name,state.managedWindow)).join("")}</select></label></section>` : ""}
     <nav class="workspace-nav" aria-label="功能导航">${nav}</nav>
     <section id="view"><p class="muted">正在加载…</p></section>`;
+  document.querySelector(".top-inner > .workspace-nav")?.remove();
+  if (role === "student") document.querySelector(".top-inner").insertBefore(app.querySelector(".workspace-nav"), identity);
   const view = app.querySelector("#view");
   let content;
-  if (role === "student" && ["menu", "favorites", "stalls"].includes(tab)) {
+  if (role === "student" && ["home", "menu", "favorites", "stalls", "account"].includes(tab)) {
     state.community = await api("community");
   }
   if (role === "admin") {
@@ -411,9 +452,11 @@ async function render() {
     const pages = {stats: () => statsView(data.stats), stalls: () => stallsView(data.stalls),
       staff: () => staffView(data.staff, data.stalls), complaints: () => complaintsView(data.complaints, true)};
     content = pages[tab]();
+  } else if (tab === "account") {
+    content = accountView(await api("orders"));
   } else if (tab === "favorites" || tab === "stalls") {
     content = communityView(tab === "favorites");
-  } else if (tab === "menu") {
+  } else if (tab === "menu" || tab === "home") {
     const offers = await api("menu");
     if (!view.isConnected) return;
     state.offers = offers;
@@ -421,7 +464,7 @@ async function render() {
     for (const id of state.cart.keys()) {
       if (!ids.has(id)) state.cart.delete(id);
     }
-    content = menuView();
+    content = tab === "home" ? homeView() : menuView();
   } else if (tab === "orders") {
     content = ordersView(await api("orders"));
   } else if (tab === "profile") {
@@ -442,7 +485,7 @@ async function render() {
 
 async function signIn() {
   state.user = await api("session");
-  state.tab = Object.keys(tabs[state.user.role])[0];
+  state.tab = state.user.role === "student" ? "home" : Object.keys(tabs[state.user.role])[0];
   state.cart.clear();
   state.preferences = {};
   state.pickup = "";
@@ -454,6 +497,7 @@ async function signIn() {
       }
     }
     state.preferences = saved.preferences && typeof saved.preferences === "object" ? saved.preferences : {};
+    state.pendingOrder = saved.pendingOrder;
     if (typeof saved.pickup === "string") state.pickup = saved.pickup;
   } catch { state.cart.clear(); }
   state.stall = "";
@@ -486,7 +530,9 @@ function addItem(id) {
 
 async function handleError(error) {
   if (error.network) {
-    const view = app.querySelector("#view");
+    document.querySelector(".top-inner > .workspace-nav")?.remove();
+  if (role === "student") document.querySelector(".top-inner").insertBefore(app.querySelector(".workspace-nav"), identity);
+  const view = app.querySelector("#view");
     if (view) view.innerHTML = `<section class="panel"><h2>暂时无法连接服务器</h2><p>${esc(error.message)}</p><button data-refresh>重试加载</button></section>`;
   }
   if (error.status === 401 && state.user) {
@@ -496,12 +542,33 @@ async function handleError(error) {
   notify(error.message, true);
 }
 
+document.addEventListener("click", event => {
+  const drawer = document.querySelector("#cart-drawer");
+  if (event.target !== drawer) return;
+  const rect = drawer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) drawer.close();
+});
+
 document.addEventListener("click", async event => {
   const button = event.target.closest("button");
   if (!button || button.disabled) return;
   const {demo, tab, add, remove, order, action, toggle, logout} = button.dataset;
   try {
-    if ("canteen" in button.dataset || "discover" in button.dataset) {
+    if ("accountOrders" in button.dataset) {
+      state.orderStatus = button.dataset.accountOrders;
+      state.tab = "orders";
+      await render();
+    } else if ("homeOffer" in button.dataset || "homeCanteen" in button.dataset || "homeCategory" in button.dataset) {
+      const offer = state.offers.find(item => item.id === Number(button.dataset.homeOffer));
+      state.canteen = offer?.canteen || button.dataset.homeCanteen || "";
+      state.stall = offer ? String(offer.stall_id) : "";
+      state.category = button.dataset.homeCategory || "";
+      state.search = offer?.name || "";
+      state.floor = "";
+      state.date = offer ? offer.pickup_from.slice(0,10) : "";
+      state.tab = "menu";
+      await render();
+    } else if ("canteen" in button.dataset || "discover" in button.dataset) {
       if ("canteen" in button.dataset) { state.canteen = button.dataset.canteen; state.category = ""; }
       else state.category = button.dataset.discover;
       state.floor = "";
@@ -515,12 +582,18 @@ document.addEventListener("click", async event => {
     } else if ("auth" in button.dataset) {
       loginView(button.dataset.auth === "register");
     } else if ("cartOpen" in button.dataset) {
-      document.querySelector("#cart")?.scrollIntoView({behavior:"smooth",block:"center"});
+      document.querySelector("#cart-drawer")?.showModal();
+    } else if ("cartClose" in button.dataset) {
+      document.querySelector("#cart-drawer")?.close();
+      document.querySelector("[data-cart-open]")?.focus();
     } else if ("favorite" in button.dataset) {
       const stall = Number(button.dataset.favorite);
       const name = button.dataset.dish;
-      await api("favorite", {stall_id:stall,dish_name:name,saved:isFavorite(stall,name) ? 0 : 1});
-      await render();
+      button.disabled = true;
+      try {
+        await api("favorite", {stall_id:stall,dish_name:name,saved:isFavorite(stall,name) ? 0 : 1});
+        await render();
+      } finally { button.disabled = false; }
     } else if ("openMenu" in button.dataset) {
       state.stall = button.dataset.openMenu;
       state.tab = "menu";
@@ -656,11 +729,17 @@ app.addEventListener("submit", async event => {
         ...lines.map(item => item.offer.name + " × " + item.quantity + " / " + (state.preferences[item.offer.id]?.spice || "标准") + " / " + (state.preferences[item.offer.id]?.flavor || "标准") + " / " + (state.preferences[item.offer.id]?.sweetness || "标准糖度") + " / " + (state.preferences[item.offer.id]?.ice || "标准温度") + " " + (state.preferences[item.offer.id]?.note || "")), "合计 " + money(total), "确认提交并模拟支付？"].join("\n");
       if (!window.confirm(summary)) return;
       data.items = [...state.cart].map(([offer_id, quantity]) => ({offer_id, quantity, ...state.preferences[offer_id]}));
+      const fingerprint = JSON.stringify(data);
+      if (state.pendingOrder?.fingerprint !== fingerprint) state.pendingOrder = {fingerprint, request_id:crypto.randomUUID()};
+      data.request_id = state.pendingOrder.request_id;
+      saveCart();
       const order = await api("orders", data);
+      state.pendingOrder = null;
       state.cart.clear();
       state.pickup = "";
       saveCart();
       state.tab = "orders";
+      state.orderStatus = "";
       notify("预订成功，订单号 #" + order.id);
     } else {
       const endpoints = {
@@ -668,7 +747,7 @@ app.addEventListener("submit", async event => {
         complaint: "complaints", reply: "admin/complaint", publish: "offers",
         quantity: "offer-action", stall: "admin/stall", staff: "admin/staff",
       };
-      for (const key of ["quantity", "stall_id", "active", "food", "service"]) {
+      for (const key of ["quantity", "stall_id", "active", "food", "service", "floor"]) {
         if (key in data) data[key] = Number(data[key]);
       }
       if (kind === "publish") data.price = Math.round(Number(data.price) * 100);

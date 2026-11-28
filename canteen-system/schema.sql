@@ -94,3 +94,10 @@ CREATE TABLE IF NOT EXISTS stall_profiles (
  hours TEXT NOT NULL DEFAULT '',
  instructions TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS order_requests (
+ student_id INTEGER NOT NULL REFERENCES users(id),
+ request_id TEXT NOT NULL,
+ payload TEXT NOT NULL,
+ order_id INTEGER NOT NULL REFERENCES orders(id),
+ PRIMARY KEY(student_id,request_id)
+);
