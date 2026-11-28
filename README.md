@@ -4,18 +4,23 @@
 
 ## 运行
 
-运行环境为 Python 3.10 或更高版本。服务使用 Python 标准库，正常启动无需安装第三方包。
+运行环境为 Python 3.10 或更高版本及 MySQL 8.0.16+。HTTP 服务使用 Python 标准库，数据库驱动使用 PyMySQL。默认后端已改为 MySQL，SQLite 仅保留迁移及隔离回归用途。
 
 在仓库根目录执行
 
 ```powershell
 cd canteen-system
-python server.py --demo-menu
+python -m pip install -r requirements.txt
+.\start.ps1
 ```
 
 浏览器访问 http://127.0.0.1:8000/ 。按 Ctrl+C 停止服务。端口占用时可使用 `python server.py --port 8001 --demo-menu` 并访问对应端口。
 
-首次启动自动建立 `canteen-system/data/canteen.sqlite3`、预置账号及次日午餐供应。`--demo-menu` 补充次日菜单，同一天重复运行不会重置已有库存。演示菜单预订截止为供应日 10:30，取餐窗口为 11:30–13:00。当天已截止时，请选次日供应日期，或使用工作人员账号发布新的供应记录。
+`start.ps1` 使用已安装的 MySQL 程序启动项目独立实例（127.0.0.1:3307），创建本地随机密码和项目账号，再启动网页服务。不修改原有 MySQL80 服务。首次启动生成 `.env` 和 `data/mysql-admin.json`，均不提交 Git；MySQL 程序的 bin 目录需在 PATH 中。
+
+也可以使用已有 MySQL 实例：创建空数据库与项目账号后，复制 `.env.example` 为 `.env`，填入连接参数，再执行 `python server.py --demo-menu`。表结构在 `schema_mysql.sql`。配置数据库时使用 utf8mb4 及区分大小写的排序规则，例如 utf8mb4_0900_bin。
+
+首次启动建立预置账号及次日三餐供应。`--demo-menu` 补充次日菜单，重复运行不重置已有库存。早餐 06:30 截止、07:00–09:00 取餐；午餐 10:30 截止、11:30–13:00 取餐；晚餐 16:30 截止、17:00–19:00 取餐。已截止时选择次日供应日期或由工作人员发布供应。
 
 ## 账号与权限
 
@@ -38,7 +43,7 @@ python server.py --demo-menu
 
 - 学生按食堂、楼层、窗口、日期、餐次及分类筛选，可搜索、排序和收藏餐品。
 - 首页直接通过爱心收藏餐品，个人中心集中展示订单统计、收藏、档口评价和投诉反馈。
-- 底部购物栏显示数量与金额，点击打开独立购物车抽屉，支持商品缩略图、数量调整、口味、辣度及备注，茶饮支持糖度和冰量。购物车按账号保存在当前浏览器。
+- 底部购物栏显示数量与金额，点击打开独立购物车抽屉，支持商品缩略图、数量调整、口味、辣度及备注，茶饮支持糖度和冰量；甜品和包点仅显示备注，服务端拒绝不适用的制作选项。购物车按账号保存在当前浏览器。
 - 提交前核对订单，后端校验供应窗口、截止时间、价格和库存，在事务中创建订单并扣减余量。同一次提交使用请求编号，重试返回原订单，避免重复扣库存。
 - 工作人员接单、备餐、标记待取，核验取餐码后完成订单，可处理缺货取消及超时未取。
 - 学生可取消符合条件的订单，完成取餐后确认并评价，也可提交投诉。
@@ -60,7 +65,10 @@ python server.py --demo-menu
 | 路径 | 内容 |
 | --- | --- |
 | `canteen-system/server.py` | HTTP 后端、会话、权限、库存及订单业务 |
-| `canteen-system/schema.sql` | 基础表结构，启动时执行兼容迁移 |
+| `canteen-system/schema_mysql.sql` | MySQL 表、外键、索引和检查约束 |
+| `canteen-system/database.py` | 数据库连接、事务和 SQL 方言适配 |
+| `canteen-system/migrate_to_mysql.py` | 保留原数据的 SQLite 到 MySQL 迁移 |
+| `canteen-system/backup_database.py` | 一致性备份及空库恢复校验 |
 | `canteen-system/campus.py` | 食堂楼层、窗口及演示菜单初始化 |
 | `canteen-system/web/` | HTML、CSS、JavaScript 与本地餐品图片 |
 | `canteen-system/web/assets/*results.json` | 网络图片来源记录 |
@@ -72,7 +80,7 @@ python server.py --demo-menu
 
 当前为本地课程演示系统，采用模拟支付和预置菜单。网络餐品图片用于参考展示，来源记录随项目保留，项目未统一核验其再分发许可，正式发布前应替换为已获授权的档口实拍图片。
 
-餐品分类依据名称判断，制作选项尚未逐餐品配置。食堂总负责人采用切换窗口管理。生产部署、真实支付、完整浏览器回归与运维能力仍需进一步建设。
+餐品分类使用目录与名称规则；制作选项按适用类型区分，尚未提供后台逐菜配置。食堂总负责人采用切换窗口管理。MySQL 使用事务保护行串行化短写事务，适合课程演示，不能据此宣称大规模写入能力。已完成 Edge、Chrome 页面回归及本机性能实测；生产部署、真实支付、定时异地备份与大规模容量仍需建设。
 
 图片下载辅助脚本需要额外安装 Pillow，仅在重新下载图片时使用。正常运行使用仓库中的本地图片即可。
 
@@ -81,3 +89,13 @@ python server.py --demo-menu
 在 canteen-system 目录执行 python check_business.py，使用临时数据库和本地 HTTP 服务检查注册、权限、库存、重复提交、取消、取餐、评价、投诉、管理维护和并发抢购。测试完成自动移除临时数据库。
 
 check_browser.cjs 使用 Playwright 和已安装的 Edge 检查真实页面导航、奶茶下单、负责人切换、管理员表单及手机宽度布局。需要单独提供 Playwright，正常运行系统不需要该依赖。
+
+
+## MySQL 迁移 备份与检查
+
+- 迁移：`python migrate_to_mysql.py`。要求目标库为空；先创建原 SQLite 快照，再复制各表并核验全部字段及密码哈希。原文件保留，不重置账号。
+- 备份：`python backup_database.py backup --file data/backups/手工备份.json`。备份含账号及订单私有数据，只保存在本地，不提交仓库。
+- 恢复：配置一个空的目标 MySQL 库后，运行 `python backup_database.py restore --file data/backups/手工备份.json`。拒绝覆盖非空库；恢复后逐字段核验。
+- MySQL 业务回归：`python check_mysql.py`；浏览器：`python check_mysql.py --browser`；性能及恢复：`python check_quality.py`。这些工具使用随机临时库，完成后清理，不操作实际业务库；测试建库凭据保存在 `data/mysql-admin.json`。
+- 浏览器脚本需提供 Playwright 的 Node 模块路径及 Edge；可用 `BROWSER_PATH` 指定 Chrome。`check_business.py` 与直接运行的浏览器脚本默认走隔离 SQLite，不能作为 MySQL 验证证据。
+- 实测结果与边界见 `文档/系统检查与MySQL迁移报告.md`，连接说明见 `文档/数据库使用说明.md`，UML 源文件和插图位于 `文档/UML/`。

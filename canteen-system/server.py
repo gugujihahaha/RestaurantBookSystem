@@ -1,10 +1,10 @@
 import argparse
-from campus import configure_campus
+from campus import configure_campus, customization
 import hashlib
 import hmac
 import json
 import secrets
-import sqlite3
+import database
 from contextlib import closing
 from datetime import datetime, timedelta
 from http.cookies import CookieError, SimpleCookie
@@ -27,10 +27,7 @@ def stamp(value):
 
 
 def connect():
-    db = sqlite3.connect(DB, timeout=8)
-    db.row_factory = sqlite3.Row
-    db.execute("PRAGMA foreign_keys = ON")
-    return db
+    return database.connect(DB)
 
 
 def password_hash(password, salt):
@@ -48,11 +45,12 @@ def create_user(db, username, name, role, password, stall_id=None):
 def init_db(refresh_demo=False):
     DB.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect()) as db:
-        db.execute("PRAGMA journal_mode = WAL")
-        db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
-        if "managed_canteen" not in {row[1] for row in db.execute("PRAGMA table_info(users)")}:
+        if database.backend() == "sqlite": db.execute("PRAGMA journal_mode = WAL")
+        schema = "schema_mysql.sql" if database.backend() == "mysql" else "schema.sql"
+        db.executescript((ROOT / schema).read_text(encoding="utf-8"))
+        if "managed_canteen" not in database.columns(db, "users"):
             db.execute("ALTER TABLE users ADD COLUMN managed_canteen TEXT NOT NULL DEFAULT ''")
-        columns = {row[1] for row in db.execute("PRAGMA table_info(order_items)")}
+        columns = database.columns(db, "order_items")
         for column in ("spice", "flavor", "note", "sweetness", "ice"):
             if column not in columns:
                 db.execute(f"ALTER TABLE order_items ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
@@ -223,6 +221,9 @@ def place_order(db, user, data):
         ice = item.get("ice", "标准")
         require(sweetness in ("标准", "无糖", "三分糖", "五分糖", "七分糖", "全糖"), "糖度无效")
         require(ice in ("标准", "正常冰", "少冰", "去冰", "常温", "热饮"), "冰量无效")
+        kind = customization(offer["name"])
+        require(kind == "savory" or (spice == "标准" and flavor == "标准"), "该餐品不支持辣度或口味选择")
+        require(kind == "drink" or (sweetness == "标准" and ice == "标准"), "该餐品不支持糖度或冰量选择")
         preferences[offer_id] = (spice, flavor, note.strip(), sweetness, ice)
         lines[offer_id] = (offer, quantity)
     stalls = {offer["stall_id"] for offer, _ in lines.values()}
@@ -302,9 +303,10 @@ def dispatch(db, user, method, path, data):
                     FROM reviews r JOIN orders o ON o.id=r.order_id ORDER BY o.id DESC LIMIT 200"""),
             }
         if path == "/api/menu" and role == "student":
-            return rows(db, """SELECT o.*,s.name AS stall_name,s.canteen,s.floor FROM offers o JOIN stalls s ON s.id=o.stall_id
-                         WHERE o.active=1 AND s.active=1 AND o.pickup_to>? ORDER BY o.pickup_from,o.stall_id,o.id""",
-                        (stamp(now()),))
+            menu = rows(db, """SELECT o.*,s.name AS stall_name,s.canteen,s.floor FROM offers o JOIN stalls s ON s.id=o.stall_id
+                         WHERE o.active=1 AND s.active=1 AND o.pickup_to>? ORDER BY o.pickup_from,o.stall_id,o.id""", (stamp(now()),))
+            for offer in menu: offer["customization"] = customization(offer["name"])
+            return menu
         if path == "/api/orders" and role in ("student", "staff"):
             return order_list(db, user)
         if path == "/api/stall-profile" and role == "staff":
@@ -563,9 +565,9 @@ class Handler(BaseHTTPRequestHandler):
             self.json(result, cookie=cookie)
         except ApiError as error:
             self.json({"error": error.message}, error.status)
-        except sqlite3.IntegrityError:
+        except database.INTEGRITY_ERRORS:
             self.json({"error": "名称、账号或供应记录已存在，或数据违反约束"}, 409)
-        except sqlite3.OperationalError as error:
+        except database.OPERATIONAL_ERRORS as error:
             self.log_error("%s", error)
             self.json({"error": "数据库暂时不可用，请重试"}, 503)
 

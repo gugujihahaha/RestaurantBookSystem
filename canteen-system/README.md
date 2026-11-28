@@ -1,11 +1,10 @@
 # 系统运行说明
 
-完整的启动步骤、账号权限、功能和业务规则请查看仓库根目录的 [README](../README.md)。
-
-在当前目录启动服务
+完整说明请看仓库根目录 [README](../README.md)。
 
 ```powershell
-python server.py --demo-menu
+python -m pip install -r requirements.txt
+.\start.ps1
 ```
 
-访问 http://127.0.0.1:8000/ 。服务运行只需 Python 3.10 或更高版本。
+需要 Python 3.10+ 和已安装的 MySQL 8.0.16+，默认使用项目独立 MySQL 实例。访问 http://127.0.0.1:8000/ 。

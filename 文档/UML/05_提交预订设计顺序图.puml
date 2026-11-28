@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+actor 学生
+participant 浏览器
+participant HTTP后端
+participant 业务校验
+ database MySQL
+学生 -> 浏览器 : 核对购物车并提交
+浏览器 -> HTTP后端 : POST /api/orders\nCookie与request_id
+HTTP后端 -> MySQL : START TRANSACTION\n锁定事务保护行
+HTTP后端 -> MySQL : 读取会话及授权范围
+HTTP后端 -> MySQL : 查询已有提交编号
+alt 已存在且内容相同
+ MySQL --> HTTP后端 : 原订单
+ HTTP后端 -> MySQL : COMMIT
+ HTTP后端 --> 浏览器 : 返回原订单，不重复扣库存
+else 新请求
+ HTTP后端 -> 业务校验 : 校验供应、时段、余量及制作要求
+ alt 校验成功
+  HTTP后端 -> MySQL : 保存订单明细、扣减余量、保存请求编号
+  HTTP后端 -> MySQL : COMMIT
+  HTTP后端 --> 浏览器 : 订单号与取餐码
+ else 失败
+  HTTP后端 -> MySQL : ROLLBACK
+  HTTP后端 --> 浏览器 : 错误原因，不产生部分扣减
+ end
+end
+note over HTTP后端,MySQL
+短写事务串行化，面向课程演示规模
+不据此宣称具备大规模写入吞吐
+end note
+
+@enduml

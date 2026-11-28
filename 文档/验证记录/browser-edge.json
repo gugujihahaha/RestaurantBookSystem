@@ -1,0 +1,15 @@
+{
+  "version": "158.0.4370.45",
+  "browser": "Edge",
+  "backend": "mysql",
+  "viewports": [
+    390,
+    768,
+    1280,
+    1440,
+    1920
+  ],
+  "pageErrors": [],
+  "passed": true,
+  "checkedAt": "2026-11-28T09:58:16.722Z"
+}

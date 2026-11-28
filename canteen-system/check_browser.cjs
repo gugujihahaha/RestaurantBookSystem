@@ -5,10 +5,11 @@ const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
 
 async function main() {
+  if (process.env.CHECK_MYSQL_DATABASE && !process.env.CHECK_MYSQL_DATABASE.startsWith("canteen_test_")) throw new Error("Unsafe test database");
   const database = path.join(__dirname, "data", "browser-check-" + Date.now() + ".sqlite3");
   const child = spawn("python", ["-u", "-c",
     "import os,server; from pathlib import Path; server.DB=Path(os.environ['CHECK_DB']); server.init_db(); s=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler); print(s.server_port,flush=True); s.serve_forever()"],
-    {cwd:__dirname, env:{...process.env,CHECK_DB:database},windowsHide:true});
+    {cwd:__dirname, env:{...process.env,DB_BACKEND:process.env.CHECK_MYSQL_DATABASE ? "mysql" : "sqlite",...(process.env.CHECK_MYSQL_DATABASE ? {MYSQL_DATABASE:process.env.CHECK_MYSQL_DATABASE} : {}),CHECK_DB:database},windowsHide:true});
   let browser;
   try {
     const port = await new Promise((resolve,reject) => {
@@ -16,7 +17,7 @@ async function main() {
       child.once("error",reject);
       child.once("exit",code => reject(new Error("Test server exited " + code)));
     });
-    browser = await chromium.launch({executablePath:"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",headless:true});
+    browser = await chromium.launch({executablePath:process.env.BROWSER_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",headless:true});
     const errors = [];
     async function login(username) {
       const context = await browser.newContext({viewport:{width:1440,height:1000}});
@@ -68,6 +69,11 @@ async function main() {
     await student.locator('[data-canteen="小时代食堂"]').click();
     await student.locator('[data-discover="茶饮"]').click();
     await student.locator(".menu-row").first().waitFor();
+    for (const meal of ["早餐","午餐","晚餐"]) {
+      await student.locator("#filter-meal").selectOption(meal);
+      assert.ok(await student.locator(".menu-row").count());
+    }
+    await student.locator("#filter-meal").selectOption("午餐");
     assert.ok((await student.locator(".menu-row").count()) >= 12);
     await student.locator("[data-add]").first().click();
     await student.locator("[data-cart-open]").click();
@@ -108,7 +114,12 @@ async function main() {
     await student.locator('[data-tab=menu]').click();
     await student.locator(".menu-row").first().waitFor();
     assert.ok(await student.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    for (const width of [768,1280,1920]) {
+      await student.setViewportSize({width,height:1000});
+      assert.ok(await student.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
     assert.deepEqual(errors,[]);
+    fs.writeFileSync(path.join(__dirname,"data",process.env.BROWSER_PATH ? "browser-chrome.json" : "browser-edge.json"), JSON.stringify({version:browser.version(),browser:process.env.BROWSER_PATH || "Edge",backend:process.env.CHECK_MYSQL_DATABASE ? "mysql" : "sqlite",viewports:[390,768,1280,1440,1920],pageErrors:errors,passed:true,checkedAt:new Date().toISOString()},null,2));
     console.log("PASS: browser navigation, milk-tea checkout, manager switch, admin forms, mobile overflow and zero page errors");
   } finally {
     if (browser) await browser.close();

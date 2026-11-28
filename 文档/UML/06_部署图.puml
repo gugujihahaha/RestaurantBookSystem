@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+node 学生及工作人员电脑 {
+ artifact 浏览器
+}
+node 本机演示服务器 {
+ node Python标准库HTTP服务 as API
+ database MySQL8项目实例 as DB
+ artifact 本地餐品图片 as Images
+ artifact 本地连接配置 as Env
+ artifact 备份文件 as Backup
+}
+浏览器 --> API : HTTP JSON\n127.0.0.1:8000
+API --> DB : PyMySQL\n127.0.0.1:3307
+API --> Images : 静态文件
+API --> Env : 读取本地配置
+DB ..> Backup : 备份脚本与恢复校验
+note bottom of DB
+项目独立实例，数据库canteen
+不替换原MySQL80服务
+end note
+
+@enduml

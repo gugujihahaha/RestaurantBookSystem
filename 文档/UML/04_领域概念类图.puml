@@ -1,0 +1,66 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+hide methods
+class 用户 {
+用户标识
+角色
+窗口及食堂管理范围
+}
+class 食堂 {
+名称
+}
+class 档口 {
+楼层
+名称
+启用状态
+}
+class 餐品供应 {
+餐品名称
+价格
+供应量与余量
+截止及取餐范围
+}
+class 订单 {
+状态
+取餐码
+取餐时段
+总额
+模拟支付状态
+}
+class 订单明细 {
+数量
+下单价格
+制作要求与备注
+}
+class 评价 {
+餐品分
+服务分
+评价内容
+}
+class 投诉 {
+内容
+回复
+}
+class 收藏 {
+餐品名称
+}
+食堂 "1" -- "1..*" 档口
+档口 "1" -- "0..*" 餐品供应
+用户 "1" -- "0..*" 订单 : 预订
+档口 "1" -- "0..*" 订单 : 处理
+订单 "1" *-- "1..*" 订单明细
+餐品供应 "1" -- "0..*" 订单明细
+订单 "1" -- "0..1" 评价
+订单 "1" -- "0..*" 投诉
+用户 "1" -- "0..*" 收藏
+档口 "1" -- "0..*" 收藏
+note bottom of 食堂
+领域概念，物理表中使用档口.canteen存储食堂归属
+end note
+
+@enduml

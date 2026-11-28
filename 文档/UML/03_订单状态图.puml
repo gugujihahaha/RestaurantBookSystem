@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+[*] --> Pending : 预订成功／扣减余量
+state "待接单" as Pending
+state "已接单" as Accepted
+state "备餐中" as Preparing
+state "待取餐" as Ready
+state "已完成" as Completed
+state "已取消" as Cancelled
+state "超时未取" as Expired
+Pending --> Accepted : 工作人员接单 [取餐结束前]
+Accepted --> Preparing : 开始备餐 [取餐结束前]
+Preparing --> Ready : 标记待取 [取餐结束前]
+Ready --> Completed : 核验正确取餐码 [取餐结束前]
+Pending --> Cancelled : 学生取消 [预订截止前] 或档口异常取消
+Accepted --> Cancelled : 学生取消 [预订截止前] 或档口异常取消
+Preparing --> Cancelled : 档口异常取消
+Ready --> Cancelled : 档口异常取消
+Pending --> Expired : 工作人员登记 [取餐结束后]
+Accepted --> Expired : 工作人员登记 [取餐结束后]
+Preparing --> Expired : 工作人员登记 [取餐结束后]
+Ready --> Expired : 工作人员登记 [取餐结束后]
+Completed --> [*]
+Cancelled --> [*]
+Expired --> [*]
+note right of Completed
+取餐码失效，仅能成功核验一次
+学生确认收餐后可提交一次评价
+end note
+note bottom of Cancelled
+恢复余量并记录模拟退款
+end note
+note bottom of Expired
+不自动恢复库存或退款
+end note
+
+@enduml

@@ -1,5 +1,7 @@
 """校园食堂窗口与课程演示菜单。"""
 
+from database import columns as table_columns
+
 MENUS = {
     "小食": [("香酥鸡米花", 900), ("黄金薯条", 700), ("盐酥鸡", 1200),
            ("炸鸡柳", 900), ("脆皮鸡排", 1200), ("烤肠", 400),
@@ -19,7 +21,7 @@ MENUS = {
 
 
 def configure_campus(db, create_user, day, seed):
-    columns = {row[1] for row in db.execute("PRAGMA table_info(stalls)")}
+    columns = table_columns(db, "stalls")
     for column, definition in (("canteen", "TEXT NOT NULL DEFAULT ''"),
                                ("floor", "INTEGER NOT NULL DEFAULT 1")):
         if column not in columns:
@@ -54,3 +56,18 @@ def configure_campus(db, create_user, day, seed):
                     (stall_id,name,price,quantity,remaining,cutoff,pickup_from,pickup_to)
                     VALUES(?,?,?,?,?,?,?,?)""",
                     (stall, dish, price, 50, 50, day + "T10:30", day + "T11:30", day + "T13:00"))
+            breakfast = {"饭菜": [("鲜肉小笼包",800),("香菇青菜包",250)], "面点": MENUS["面点"][1:],
+                         "小食": [("煎饼果子",900),("手抓饼",700),("烤肠",400)],
+                         "茶饮": MENUS["茶饮"][:4], "甜品": [("原味蛋挞",400),("红豆双皮奶",1000)]}[category]
+            for menu, cutoff, start, end in [(breakfast,"06:30","07:00","09:00"),(MENUS[category],"16:30","17:00","19:00")]:
+                for dish, price in menu:
+                    db.execute("""INSERT OR IGNORE INTO offers
+                        (stall_id,name,price,quantity,remaining,cutoff,pickup_from,pickup_to)
+                        VALUES(?,?,?,?,?,?,?,?)""", (stall,dish,price,50,50,day+"T"+cutoff,day+"T"+start,day+"T"+end))
+
+
+def customization(name):
+    """Category-level applicability; explicit catalog names override name inference."""
+    if any(name == dish for dish,_ in MENUS["茶饮"]): return "drink"
+    if any(name == dish for dish,_ in MENUS["甜品"]) or any(word in name for word in ("布丁","蛋挞","双皮奶","烧仙草","西米露","华夫饼","包","小笼")): return "none"
+    return "savory"

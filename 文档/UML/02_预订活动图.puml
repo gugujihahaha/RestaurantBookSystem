@@ -1,0 +1,28 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+start
+:学生登录并浏览餐品;
+:选择数量、适用制作要求及备注;
+:打开购物车并选择取餐时段;
+:提交请求与本次请求编号;
+if (相同请求已经成功处理?) then (是)
+ :校验请求内容一致并返回原订单;
+ stop
+endif
+:验证身份、档口、日期、餐次和取餐时段;
+if (供应有效且未截止、余量足够?) then (是)
+ :事务中保存订单与明细;
+ :扣减余量并记录模拟支付;
+ :保存提交编号并提交事务;
+ :返回订单编号与取餐码;
+else (否)
+ :回滚事务并显示错误原因;
+endif
+stop
+
+@enduml

@@ -1,4 +1,5 @@
 """通过真实 HTTP 服务执行隔离业务回归，不读取或修改实际用户数据库。"""
+import os
 import json
 import threading
 import uuid
@@ -10,6 +11,10 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
+os.environ["DB_BACKEND"] = "mysql" if os.environ.get("CHECK_MYSQL_DATABASE") else "sqlite"
+if os.environ.get("CHECK_MYSQL_DATABASE"):
+    assert os.environ["CHECK_MYSQL_DATABASE"].startswith("canteen_test_")
+    os.environ["MYSQL_DATABASE"] = os.environ["CHECK_MYSQL_DATABASE"]
 import server
 
 
@@ -60,7 +65,10 @@ def main():
         check("registration, authentication and role isolation")
 
         menu = call(student, "menu")
-        offer = next(item for item in menu if item["stall_id"] == 4)
+        offer = next(item for item in menu if item["stall_id"] == 4 and item["customization"] == "savory")
+        assert {"07", "11", "17"}.issubset({item["pickup_from"][11:13] for item in menu})
+        plain = next(item for item in menu if item["customization"] == "none")
+        call(student, "orders", dict(pickup_start=plain["pickup_from"],items=[dict(offer_id=plain["id"],quantity=1,spice="重辣")]),400)
         def order(client, request_id=None):
             body = dict(pickup_start=offer["pickup_from"],
                         items=[dict(offer_id=offer["id"], quantity=1, spice="微辣", note="不放葱")])

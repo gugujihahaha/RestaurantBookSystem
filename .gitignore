@@ -6,3 +6,6 @@
 .env.*
 ~$*
 canteen-system/web/assets/reference.webp
+
+!**/.env.example
+文档/**/工作文件/

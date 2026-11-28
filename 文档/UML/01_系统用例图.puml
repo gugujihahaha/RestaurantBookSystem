@@ -1,0 +1,52 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #5D5047
+skinparam defaultFontSize 15
+left to right direction
+actor 学生 as Student
+actor 档口工作人员 as Staff
+actor 食堂总负责人 as Manager
+actor 管理员 as Admin
+Manager --|> Staff
+rectangle 校园食堂餐品预订系统 {
+ usecase 注册与登录 as Login
+ usecase 查询菜单与收藏 as Browse
+ usecase 提交预订 as Book
+ usecase 取消订单 as Cancel
+ usecase 确认取餐与评价 as Review
+ usecase 提交投诉 as Complaint
+ usecase 维护供应与档口资料 as Supply
+ usecase 接单与备餐 as Prepare
+ usecase 核验取餐码 as Verify
+ usecase 缺货取消与超时登记 as Exception
+ usecase 切换所属食堂窗口 as Switch
+ usecase 维护窗口与工作人员 as Maintain
+ usecase 回复投诉 as Reply
+ usecase 查看预订及高峰统计 as Stats
+}
+Student --> Login
+Student --> Browse
+Student --> Book
+Student --> Cancel
+Student --> Review
+Student --> Complaint
+Staff --> Login
+Staff --> Supply
+Staff --> Prepare
+Staff --> Verify
+Staff --> Exception
+Manager --> Switch
+Admin --> Login
+Admin --> Maintain
+Admin --> Reply
+Admin --> Stats
+note bottom of Book
+同档口、同日期、同餐次
+共同15分钟取餐时段
+确认预订后扣减库存
+end note
+
+@enduml
